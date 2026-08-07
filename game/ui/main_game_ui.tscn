@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://dny3pxgcs3vpp"]
+
+[ext_resource type="Script" uid="uid://5ovha6swm7mc" path="res://game/ui/main_game_ui.gd" id="1_34m38"]
+[ext_resource type="Texture2D" uid="uid://2gbpn5o26mlb" path="res://assets/ui/sun_tip_board.png" id="2_s02qt"]
+[ext_resource type="Texture2D" uid="uid://d4c5jfaoxf5py" path="res://assets/ui/card_slot.png" id="3_spkk6"]
+[ext_resource type="PackedScene" uid="uid://cpytreqyd6o0w" path="res://game/ui/card_slot.tscn" id="4_d3ndr"]
+[ext_resource type="Texture2D" uid="uid://b2dwf4s42cuws" path="res://assets/ui/shave_sloat.png" id="7_twdri"]
+[ext_resource type="Texture2D" uid="uid://b1c03d22djyq6" path="res://assets/ui/stone_button_base.png" id="8_arjp5"]
+[ext_resource type="Texture2D" uid="uid://yrpt7jlv15w5" path="res://assets/ui/shave.png" id="8_s02qt"]
+[ext_resource type="Texture2D" uid="uid://272b8631vf4c" path="res://assets/ui/tip_board.png" id="9_y7j0g"]
+[ext_resource type="Texture2D" uid="uid://bkh3nqn50i1ft" path="res://assets/silver_coin.png" id="10_uxxv3"]
+[ext_resource type="Texture2D" uid="uid://c3m05jtygbwg6" path="res://assets/ui/jump.png" id="11_l317c"]
+[ext_resource type="Texture2D" uid="uid://cdwiu15t24dia" path="res://assets/ui/plant.png" id="12_urexi"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x2i5x"]
+font_size = 42
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvrpj"]
+font_size = 33
+
+[sub_resource type="Theme" id="Theme_x2i5x"]
+
+[node name="MainGameUI" type="Control" unique_id=485479056]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_34m38")
+slot_scene = ExtResource("4_d3ndr")
+
+[node name="DeployButton" type="Button" parent="." unique_id=2056404408]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+action_mode = 0
+button_mask = 3
+
+[node name="OpreationArea" type="Control" parent="." unique_id=1748543577]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftTop" type="HBoxContainer" parent="OpreationArea" unique_id=1955782957]
+layout_mode = 1
+offset_right = 330.0
+offset_bottom = 160.0
+
+[node name="MainBoard" type="HBoxContainer" parent="OpreationArea/LeftTop" unique_id=1612282496]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SunTip" type="TextureRect" parent="OpreationArea/LeftTop/MainBoard" unique_id=2065207634]
+texture_filter = 1
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+texture = ExtResource("2_s02qt")
+expand_mode = 3
+
+[node name="SunAmount" type="Label" parent="OpreationArea/LeftTop/MainBoard/SunTip" unique_id=2005691687]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 102.0
+offset_right = 130.0
+offset_bottom = 161.0
+text = "9999"
+label_settings = SubResource("LabelSettings_x2i5x")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardSlot" type="PanelContainer" parent="OpreationArea/LeftTop/MainBoard" unique_id=261579536]
+self_modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="OpreationArea/LeftTop/MainBoard/CardSlot" unique_id=922768757]
+layout_mode = 2
+texture = ExtResource("3_spkk6")
+patch_margin_top = 12
+patch_margin_right = 40
+patch_margin_bottom = 12
+
+[node name="MarginContainer" type="MarginContainer" parent="OpreationArea/LeftTop/MainBoard/CardSlot" unique_id=1643329534]
+layout_mode = 2
+theme_override_constants/margin_right = 24
+
+[node name="SlotContainer" type="HBoxContainer" parent="OpreationArea/LeftTop/MainBoard/CardSlot/MarginContainer" unique_id=1878620035]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Shave" type="PanelContainer" parent="OpreationArea/LeftTop" unique_id=470537006]
+self_modulate = Color(1, 1, 1, 0)
+texture_filter = 1
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="OpreationArea/LeftTop/Shave" unique_id=1387589122]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="TextureRect" type="TextureRect" parent="OpreationArea/LeftTop/Shave/MarginContainer" unique_id=316644442]
+layout_mode = 2
+texture = ExtResource("7_twdri")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="OpreationArea/LeftTop/Shave/MarginContainer" unique_id=129752543]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureRect" type="TextureRect" parent="OpreationArea/LeftTop/Shave/MarginContainer/MarginContainer" unique_id=1171211111]
+layout_mode = 2
+texture = ExtResource("8_s02qt")
+
+[node name="Button" type="Button" parent="OpreationArea/LeftTop/Shave" unique_id=743829056]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="RightTop" type="VBoxContainer" parent="OpreationArea" unique_id=1505542637]
+custom_minimum_size = Vector2(185, 0)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -185.0
+offset_bottom = 160.0
+grow_horizontal = 0
+size_flags_horizontal = 10
+
+[node name="TextureButton" type="TextureButton" parent="OpreationArea/RightTop" unique_id=151751023]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+texture_normal = ExtResource("8_arjp5")
+stretch_mode = 4
+
+[node name="CoinTip" type="PanelContainer" parent="OpreationArea/RightTop" unique_id=1390925106]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NinePatchRect" type="NinePatchRect" parent="OpreationArea/RightTop/CoinTip" unique_id=1043790501]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("9_y7j0g")
+region_rect = Rect2(0, 0, 360, 75)
+patch_margin_left = 12
+patch_margin_top = 21
+patch_margin_right = 18
+patch_margin_bottom = 24
+
+[node name="MarginContainer" type="MarginContainer" parent="OpreationArea/RightTop/CoinTip" unique_id=1356101976]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="HBoxContainer" type="HBoxContainer" parent="OpreationArea/RightTop/CoinTip/MarginContainer" unique_id=33949378]
+layout_mode = 2
+
+[node name="CoinIcon" type="MarginContainer" parent="OpreationArea/RightTop/CoinTip/MarginContainer/HBoxContainer" unique_id=1682153767]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TextureRect" type="TextureRect" parent="OpreationArea/RightTop/CoinTip/MarginContainer/HBoxContainer/CoinIcon" unique_id=222451833]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("10_uxxv3")
+expand_mode = 2
+
+[node name="CoinAmount" type="Label" parent="OpreationArea/RightTop/CoinTip/MarginContainer/HBoxContainer" unique_id=574187549]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "14320"
+label_settings = SubResource("LabelSettings_kvrpj")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FullScreanArea" type="Control" parent="." unique_id=1872859920]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="FullScreanArea" unique_id=704005843]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -810.0
+offset_right = 960.0
+grow_vertical = 0
+mouse_filter = 2
+theme = SubResource("Theme_x2i5x")
+joystick_mode = 1
+joystick_size = 250.0
+tip_size = 100.0
+initial_offset_ratio = Vector2(0.35, 0.6)
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+visibility_mode = 1
+
+[node name="JumpButton" type="TouchScreenButton" parent="FullScreanArea" unique_id=1102961616]
+texture_filter = 1
+position = Vector2(1550.0001, 505.00006)
+scale = Vector2(7, 7)
+texture_normal = ExtResource("11_l317c")
+action = "jump"
+visibility_mode = 1
+
+[node name="PlantButton" type="TouchScreenButton" parent="FullScreanArea" unique_id=1588434951]
+texture_filter = 1
+position = Vector2(1550.0001, 736.00006)
+scale = Vector2(7, 7)
+texture_normal = ExtResource("12_urexi")
+visibility_mode = 1
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="pressed" from="DeployButton" to="." method="_on_deploy_button_pressed"]

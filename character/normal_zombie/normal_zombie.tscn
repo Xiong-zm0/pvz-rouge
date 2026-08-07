@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://3sunbxlrsbwf"]
+
+[ext_resource type="Script" uid="uid://5v08xvvv0hk4" path="res://character/normal_zombie/normal_zombie.gd" id="1_0pjm6"]
+[ext_resource type="Texture2D" uid="uid://s211inv2odgw" path="res://assets/normal_zombie_head.png" id="2_31ups"]
+[ext_resource type="Texture2D" uid="uid://ds34rm1dlbbjh" path="res://assets/normal_zombie_body.png" id="3_myae1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_msrg8"]
+size = Vector2(60, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pjm6"]
+size = Vector2(78, 102)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_31ups"]
+size = Vector2(28, 28)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0pjm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_myae1"]
+size = Vector2(28, 28)
+
+[node name="NormalZombie" type="CharacterBody2D" unique_id=1444058402 groups=["zombie"]]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("1_0pjm6")
+health = 12.0
+
+[node name="Head" type="Sprite2D" parent="." unique_id=1547799694]
+texture_filter = 1
+position = Vector2(6, -90)
+scale = Vector2(6, 6)
+texture = ExtResource("2_31ups")
+
+[node name="Body" type="Sprite2D" parent="." unique_id=1215040026]
+texture_filter = 1
+position = Vector2(6, -90)
+scale = Vector2(6, 6)
+texture = ExtResource("3_myae1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=640306349]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_msrg8")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1774524079]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=305228541]
+position = Vector2(9, -51)
+shape = SubResource("RectangleShape2D_0pjm6")
+
+[node name="FootArea" type="Area2D" parent="." unique_id=928827111]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootArea" unique_id=1694706264]
+position = Vector2(0, 15)
+shape = SubResource("RectangleShape2D_31ups")
+
+[node name="FootWaterArea" type="Area2D" parent="." unique_id=1633003451]
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootWaterArea" unique_id=1205665971]
+position = Vector2(0, -25)
+shape = SubResource("RectangleShape2D_31ups")
+
+[node name="BodyArea" type="Area2D" parent="." unique_id=901015748]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea" unique_id=1588758634]
+position = Vector2(0, -63)
+shape = SubResource("CircleShape2D_0pjm6")
+
+[node name="ShoulderArea" type="Area2D" parent="." unique_id=1035396936]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShoulderArea" unique_id=670105814]
+position = Vector2(0, -180)
+rotation = -3.1415925
+shape = SubResource("RectangleShape2D_myae1")
+
+[node name="Timer" type="Timer" parent="." unique_id=418610361]
+process_callback = 0
+wait_time = 0.6
+one_shot = true
+
+[node name="AttackGap" type="Timer" parent="." unique_id=72948891]
+process_callback = 0
+wait_time = 0.7
+
+[node name="AttackPre" type="Timer" parent="." unique_id=247859305]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="body_entered" from="DamageArea" to="." method="_on_damage_area_body_entered"]
+[connection signal="body_exited" from="DamageArea" to="." method="_on_damage_area_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="AttackGap" to="." method="_on_attack_gap_timeout"]
+[connection signal="timeout" from="AttackPre" to="." method="_on_attack_pre_timeout"]

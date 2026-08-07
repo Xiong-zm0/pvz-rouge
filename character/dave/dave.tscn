@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://qa8enfe3cpgx"]
+
+[ext_resource type="Script" uid="uid://dr251hukxch8d" path="res://character/dave/dave.gd" id="1_qoeg5"]
+[ext_resource type="Texture2D" uid="uid://dkyajr2i4lhq4" path="res://assets/dave.png" id="1_ymwd1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qoeg5"]
+size = Vector2(43.2, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfytd"]
+size = Vector2(16, 14)
+
+[node name="Dave" type="CharacterBody2D" unique_id=5286157]
+collision_mask = 8
+script = ExtResource("1_qoeg5")
+health = 9000.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1034908408]
+texture_filter = 1
+position = Vector2(0, -86.4)
+scale = Vector2(5.5, 5.5)
+texture = ExtResource("1_ymwd1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1187573704]
+position = Vector2(0, -76)
+shape = SubResource("RectangleShape2D_qoeg5")
+
+[node name="FootArea" type="Area2D" parent="." unique_id=1883264203]
+collision_layer = 0
+collision_mask = 96
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FootArea" unique_id=1857118190]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_vfytd")
+
+[node name="BodyArea" type="Area2D" parent="." unique_id=257519315]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea" unique_id=1571376891]
+position = Vector2(0, -57)
+shape = SubResource("RectangleShape2D_vfytd")

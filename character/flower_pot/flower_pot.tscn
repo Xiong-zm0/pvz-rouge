@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bw5xr046lhe2r"]
+
+[ext_resource type="Texture2D" uid="uid://civxiwqwiujn" path="res://assets/flower_pot.png" id="1_7w25x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lfhu"]
+size = Vector2(14.047619, 16.904762)
+
+[node name="FlowerPot" type="StaticBody2D" unique_id=517393419]
+scale = Vector2(5, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=596407938]
+position = Vector2(-1.4210858e-14, -8.452383)
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_0lfhu")
+
+[node name="FlowerPot" type="Sprite2D" parent="." unique_id=262007441]
+texture_filter = 1
+position = Vector2(0, -12)
+texture = ExtResource("1_7w25x")

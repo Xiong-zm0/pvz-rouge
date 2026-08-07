@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bpnsuu5mm07j1"]
+
+[ext_resource type="Texture2D" uid="uid://ckqyc8wqekbn0" path="res://assets/green_stem.png" id="1_jbm1e"]
+[ext_resource type="Script" uid="uid://bv3y2gpy7x8y" path="res://character/pea_shooter/pea_shooter.gd" id="1_phwhd"]
+[ext_resource type="Texture2D" uid="uid://bhxa8s5508d1r" path="res://assets/pea_shooter.png" id="2_phwhd"]
+[ext_resource type="PackedScene" uid="uid://da6pg4ul0lc4m" path="res://bullet/green_pea.tscn" id="2_r2ydl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbm1e"]
+size = Vector2(14.047619, 16.904762)
+
+[node name="PeaShooter" type="StaticBody2D" unique_id=2115598978 groups=["plant"]]
+scale = Vector2(5.04, 5.04)
+collision_layer = 2
+script = ExtResource("1_phwhd")
+health = 10.0
+metadata/bullet = ExtResource("2_r2ydl")
+
+[node name="Stem" type="Sprite2D" parent="." unique_id=595286742]
+texture_filter = 1
+position = Vector2(0, -4)
+texture = ExtResource("1_jbm1e")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=2140810859]
+texture_filter = 1
+position = Vector2(0, -13)
+texture = ExtResource("2_phwhd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822126666]
+position = Vector2(-1.4210858e-14, -8.452383)
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_jbm1e")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=614987656]
+position = Vector2(0.47619054, -13.8095255)
+target_position = Vector2(500, 0)
+collision_mask = 4
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1905039517]
+position = Vector2(8.571429, -13.809525)
+
+[node name="Timer" type="Timer" parent="." unique_id=1573785603]
+wait_time = 1.6
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

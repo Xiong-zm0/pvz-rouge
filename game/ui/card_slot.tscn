@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cpytreqyd6o0w"]
+
+[ext_resource type="Script" uid="uid://di754fvaejemx" path="res://game/ui/card_slot.gd" id="1_x0gc1"]
+
+[node name="CardSlot" type="PanelContainer" unique_id=971961690]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(102, 160)
+script = ExtResource("1_x0gc1")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=912899450]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Button" type="Button" parent="." unique_id=1501448786]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+focus_mode = 0
+toggle_mode = true
+action_mode = 0
+
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

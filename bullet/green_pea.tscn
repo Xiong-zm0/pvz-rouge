@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://da6pg4ul0lc4m"]
+
+[ext_resource type="Script" uid="uid://bhswqp011jjbf" path="res://bullet/green_pea.gd" id="1_6rqbb"]
+[ext_resource type="Texture2D" uid="uid://brbrsasfkocth" path="res://assets/green_pea.png" id="2_mx4vk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ebj3j"]
+radius = 5.0039983
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0cat"]
+atlas = ExtResource("2_mx4vk")
+region = Rect2(12, 11, 3, 3)
+
+[sub_resource type="Curve" id="Curve_mx4vk"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_6rqbb"]
+curve = SubResource("Curve_mx4vk")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6rqbb"]
+particle_flag_disable_z = true
+direction = Vector3(1, -0.2, 0)
+initial_velocity_min = -98.7
+initial_velocity_max = -91.85
+gravity = Vector3(0, 500, 0)
+scale_min = 6.0
+scale_max = 6.0
+alpha_curve = SubResource("CurveTexture_6rqbb")
+
+[node name="GreenPea" type="Area2D" unique_id=442031140]
+texture_filter = 1
+scale = Vector2(4, 4)
+collision_layer = 16
+collision_mask = 12
+script = ExtResource("1_6rqbb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1370660192]
+shape = SubResource("CircleShape2D_ebj3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=395067653]
+position = Vector2(-0.6, 0.48499992)
+texture = ExtResource("2_mx4vk")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1945419390]
+emitting = false
+amount = 2
+texture = SubResource("AtlasTexture_i0cat")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_6rqbb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="GPUParticles2D" to="." method="_on_gpu_particles_2d_finished"]

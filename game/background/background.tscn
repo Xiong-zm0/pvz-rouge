@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://daajvb78b2wif"]
+
+[ext_resource type="Script" uid="uid://cjyi7totgswl2" path="res://game/background/background.gd" id="1_hvye4"]
+
+[node name="Background" type="Node2D" unique_id=946851963]
+script = ExtResource("1_hvye4")
+
+[node name="FarParallax2D" type="Parallax2D" parent="." unique_id=460219309]
+scroll_scale = Vector2(0, 0)
+
+[node name="Control" type="Control" parent="FarParallax2D" unique_id=413431293]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Sky" type="ColorRect" parent="FarParallax2D/Control" unique_id=591504980]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5058824, 0.8156863, 1, 1)
+
+[node name="Sun" type="ColorRect" parent="FarParallax2D/Control" unique_id=896973678]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 281.0
+offset_top = -488.0
+offset_right = 521.0
+offset_bottom = -248.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.90042734, 0.750767, 0.47422415, 1)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1319237509]
+scroll_scale = Vector2(0.05, 0.05)
+repeat_size = Vector2(2304, 0)
+autoscroll = Vector2(1, 0)
+
+[node name="Control" type="Control" parent="Parallax2D2" unique_id=1110465391]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Clould" type="ColorRect" parent="Parallax2D2/Control" unique_id=1323963207]
+custom_minimum_size = Vector2(400, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -746.0
+offset_top = -433.0
+offset_right = -346.0
+offset_bottom = -233.0
+color = Color(1, 1, 1, 0.5176471)
+metadata/_edit_use_anchors_ = true
+
+[node name="Clould2" type="ColorRect" parent="Parallax2D2/Control" unique_id=731281301]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -480.0
+offset_top = -332.0
+offset_right = -280.0
+offset_bottom = -182.0
+color = Color(1, 1, 1, 0.5176471)
+metadata/_edit_use_anchors_ = true

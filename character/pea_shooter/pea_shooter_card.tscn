@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cgiwuj8w7hmip"]
+
+[ext_resource type="Script" uid="uid://cp3r3u2qxmn8d" path="res://character/cards.gd" id="1_fagvw"]
+[ext_resource type="Texture2D" uid="uid://djyiyvrtaafxv" path="res://assets/ui/card_plant.png" id="1_sfjf6"]
+[ext_resource type="Texture2D" uid="uid://bhxa8s5508d1r" path="res://assets/pea_shooter.png" id="2_fagvw"]
+[ext_resource type="PackedScene" uid="uid://bpnsuu5mm07j1" path="res://character/pea_shooter/pea_shooter.tscn" id="2_vy2wr"]
+[ext_resource type="Texture2D" uid="uid://ckqyc8wqekbn0" path="res://assets/green_stem.png" id="3_vy2wr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1igj1"]
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[node name="PeaShooterCard" type="PanelContainer" unique_id=597661494]
+custom_minimum_size = Vector2(101.029, 136)
+offset_right = 101.029
+offset_bottom = 136.0
+script = ExtResource("1_fagvw")
+char = ExtResource("2_vy2wr")
+char_size = Vector2(1, 1)
+cost = 100.0
+cooldown = 10.0
+
+[node name="Background" type="TextureRect" parent="." unique_id=1424438975]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("1_sfjf6")
+
+[node name="Char" type="Control" parent="." unique_id=1474314546]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Char" unique_id=2142364146]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 91.0
+offset_bottom = 90.0
+texture = ExtResource("2_fagvw")
+stretch_mode = 4
+
+[node name="TextureRect3" type="TextureRect" parent="Char" unique_id=2078577919]
+texture_filter = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 34.0
+offset_right = 95.0
+offset_bottom = 119.0
+texture = ExtResource("3_vy2wr")
+stretch_mode = 5
+
+[node name="Cost" type="Control" parent="." unique_id=2089381941]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Cost" unique_id=1785040438]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 98.0
+offset_right = 66.0
+offset_bottom = 137.0
+text = "999"
+label_settings = SubResource("LabelSettings_1igj1")
+horizontal_alignment = 2

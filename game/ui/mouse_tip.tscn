@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cehqlxkxwki1a"]
+
+[ext_resource type="Script" uid="uid://dy6l64g7ukfmu" path="res://game/ui/mouse_tip.gd" id="1_8a5bm"]
+[ext_resource type="Texture2D" uid="uid://somq8p4j0uds" path="res://assets/ui/plantable_tip.png" id="1_cnxwa"]
+
+[node name="MouseTip" type="Node2D" unique_id=142417328]
+visible = false
+z_index = 1
+texture_filter = 1
+scale = Vector2(4, 4)
+script = ExtResource("1_8a5bm")
+
+[node name="LeftTop" type="Sprite2D" parent="." unique_id=1513513348]
+position = Vector2(-9, -9)
+texture = ExtResource("1_cnxwa")
+
+[node name="RightTop" type="Sprite2D" parent="." unique_id=2090229360]
+position = Vector2(9, -9)
+scale = Vector2(-1, 1)
+texture = ExtResource("1_cnxwa")
+
+[node name="LeftBottom" type="Sprite2D" parent="." unique_id=513755146]
+position = Vector2(-9, 9)
+scale = Vector2(1, -1)
+texture = ExtResource("1_cnxwa")
+
+[node name="RightBottom" type="Sprite2D" parent="." unique_id=1099803370]
+position = Vector2(9, 9)
+scale = Vector2(-1, -1)
+texture = ExtResource("1_cnxwa")
