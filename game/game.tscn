@@ -30,6 +30,7 @@ follow_viewport_enabled = true
 position = Vector2(0, 75)
 
 [node name="MouseTip" parent="GameLayer/TileMap" unique_id=142417328 instance=ExtResource("7_y36n6")]
+unique_name_in_owner = true
 position = Vector2(0, -12.5)
 scale = Vector2(0.6666667, 0.6666667)
 
@@ -61,7 +62,7 @@ scale = Vector2(-4.2, 4.2)
 [node name="Zombies" type="Node2D" parent="GameLayer" unique_id=651033751]
 
 [node name="NormalZombie206" parent="GameLayer/Zombies" unique_id=2033389430 instance=ExtResource("3_4fuuu")]
-position = Vector2(75, -383)
+position = Vector2(3339, 1216)
 
 [node name="Dave" parent="GameLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
 
@@ -76,5 +77,6 @@ position_smoothing_enabled = true
 wait_time = 0.1
 one_shot = true
 
+[connection signal="deploy" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="GameLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

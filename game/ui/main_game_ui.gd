@@ -13,7 +13,9 @@ signal deploy(destination: Vector2)
 @onready var plant_button: TouchScreenButton = $FullScreanArea/PlantButton
 @onready var operation_area: Control = $OpreationArea
 @onready var virtual_joystick: VirtualJoystick = $FullScreanArea/VirtualJoystick
+
 var slot_button_group = ButtonGroup.new()
+var is_deploying = false
 
 
 func _ready() -> void:
@@ -26,7 +28,7 @@ func _ready() -> void:
 	])
 	get_viewport().size_changed.connect(_on_window_resized)
 	if not DisplayServer.is_touchscreen_available():
-		jump_button.hide()
+		virtual_joystick.hide()
 		virtual_joystick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
@@ -52,6 +54,7 @@ func set_cards_list(cards: Array[Resource]):
 
 
 func _on_slot_toggled(toggled: bool, card_resource: Resource) -> void:
+	is_deploying = toggled
 	predeploy_char.emit(toggled, card_resource)
 
 
@@ -67,6 +70,17 @@ func _limit_operation_area(max_width: float) -> void:
 	operation_area.custom_maximum_size.x = max_width
 
 
-func _on_deploy_button_pressed() -> void:
-	deploy.emit(Vector2(1, 0))
-	print("send")
+func _on_deploy_button_gui_input(event: InputEvent) -> void:
+	if is_deploying:
+		if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
+			deploy.emit(Vector2(-1, 0))
+			print("left")
+		elif event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_RIGHT and event.pressed:
+			deploy.emit(Vector2(1, 0))
+			print("right")
+
+
+func _on_texture_button_pressed___test() -> void:
+	$OpreationArea/RightTop/TextureButton.scale *= 1.3
+	if $OpreationArea/RightTop/TextureButton.scale.x > 3:
+		$OpreationArea/RightTop/TextureButton.scale = Vector2(1, 1)

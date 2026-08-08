@@ -4,6 +4,7 @@ extends Node2D
 @onready var tile_map = get_parent()
 
 var is_deploying = false
+var char: PackedScene
 
 
 func _process(delta: float) -> void:
@@ -18,6 +19,6 @@ func _on_main_game_ui_predeploy_char(is_start: bool, card_resource: Resource) ->
 	if is_deploying:
 		visible = true
 		var card_packedsence = card_resource.instantiate()
-		print(card_packedsence.char)
+		char = card_packedsence.char
 	else:
 		visible = false

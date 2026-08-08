@@ -74,5 +74,6 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(value: float, _type: GloableEnum.DamageType) -> void:
 	health -= value
+	rotate(0.25 * 2 * PI)
 	if health <= 0:
 		queue_free()

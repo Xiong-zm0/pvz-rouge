@@ -214,8 +214,13 @@ func _on_damage_area_body_entered(body: Node2D) -> void:
 
 
 func _on_damage_area_body_exited(body: Node2D) -> void:
-	$AttackGap.stop()
-	target_damage_obj = null
+	var overlapping_bodies = $DamageArea.get_overlapping_bodies()
+	print(overlapping_bodies)
+	if len(overlapping_bodies) == 0:
+		$AttackGap.stop()
+		target_damage_obj = null
+	else:
+		target_damage_obj = overlapping_bodies.pop_front()
 
 
 func _on_attack_gap_timeout() -> void:

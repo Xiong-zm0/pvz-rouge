@@ -41,7 +41,6 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 action_mode = 0
-button_mask = 3
 
 [node name="OpreationArea" type="Control" parent="." unique_id=1748543577]
 layout_mode = 1
@@ -145,6 +144,7 @@ size_flags_horizontal = 10
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
+focus_mode = 0
 texture_normal = ExtResource("8_arjp5")
 stretch_mode = 4
 
@@ -212,7 +212,6 @@ anchor_bottom = 1.0
 offset_top = -810.0
 offset_right = 960.0
 grow_vertical = 0
-mouse_filter = 2
 theme = SubResource("Theme_x2i5x")
 joystick_mode = 1
 joystick_size = 250.0
@@ -222,7 +221,6 @@ action_left = &"left"
 action_right = &"right"
 action_up = &""
 action_down = &""
-visibility_mode = 1
 
 [node name="JumpButton" type="TouchScreenButton" parent="FullScreanArea" unique_id=1102961616]
 texture_filter = 1
@@ -240,4 +238,5 @@ texture_normal = ExtResource("12_urexi")
 visibility_mode = 1
 
 [connection signal="resized" from="." to="." method="_on_resized"]
-[connection signal="pressed" from="DeployButton" to="." method="_on_deploy_button_pressed"]
+[connection signal="gui_input" from="DeployButton" to="." method="_on_deploy_button_gui_input"]
+[connection signal="pressed" from="OpreationArea/RightTop/TextureButton" to="." method="_on_texture_button_pressed___test"]

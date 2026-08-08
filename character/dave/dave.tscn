@@ -39,3 +39,6 @@ collision_mask = 64
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea" unique_id=1571376891]
 position = Vector2(0, -57)
 shape = SubResource("RectangleShape2D_vfytd")
+
+[node name="StandUpTimer" type="Timer" parent="." unique_id=1495312950]
+wait_time = 2.0
