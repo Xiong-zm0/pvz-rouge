@@ -280,5 +280,7 @@ func _on_timer_timeout() -> void:
 func _on_main_game_ui_deploy(destination: Vector2) -> void:
 	if %MouseTip.is_deploying:
 		var plant = %MouseTip.char.instantiate()
-		plant.position = %MouseTip.position * 6 + Vector2(0, 96 + 27)
+		plant.position = %MouseTip.point_position * 96 + Vector2(48, 96 + 48 + 27)
 		$GameLayer/Plants.add_child(plant)
+		if destination.x < 0:
+			plant.scale.x *= -1

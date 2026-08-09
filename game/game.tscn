@@ -67,6 +67,7 @@ position = Vector2(3339, 1216)
 [node name="Dave" parent="GameLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
 
 [node name="Camera2D" type="Camera2D" parent="GameLayer/Dave" unique_id=726192746]
+process_callback = 0
 position_smoothing_enabled = true
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=157724871]

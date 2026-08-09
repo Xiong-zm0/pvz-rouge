@@ -74,13 +74,9 @@ func _on_deploy_button_gui_input(event: InputEvent) -> void:
 	if is_deploying:
 		if event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
 			deploy.emit(Vector2(-1, 0))
-			print("left")
 		elif event is InputEventMouseButton and event.button_index == MouseButton.MOUSE_BUTTON_RIGHT and event.pressed:
 			deploy.emit(Vector2(1, 0))
-			print("right")
 
 
-func _on_texture_button_pressed___test() -> void:
-	$OpreationArea/RightTop/TextureButton.scale *= 1.3
-	if $OpreationArea/RightTop/TextureButton.scale.x > 3:
-		$OpreationArea/RightTop/TextureButton.scale = Vector2(1, 1)
+func _on_plant_button_pressed() -> void:
+	deploy.emit(Vector2(-1, 0))

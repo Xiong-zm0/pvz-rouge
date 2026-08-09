@@ -239,4 +239,4 @@ visibility_mode = 1
 
 [connection signal="resized" from="." to="." method="_on_resized"]
 [connection signal="gui_input" from="DeployButton" to="." method="_on_deploy_button_gui_input"]
-[connection signal="pressed" from="OpreationArea/RightTop/TextureButton" to="." method="_on_texture_button_pressed___test"]
+[connection signal="pressed" from="FullScreanArea/PlantButton" to="." method="_on_plant_button_pressed"]
