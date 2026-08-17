@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bi7bc7sevf3st" path="res://game/game.gd" id="1_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://qa8enfe3cpgx" path="res://character/dave/dave.tscn" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://dv2g2gus3do0d" path="res://game/map/hourse.tscn" id="1_vasa2"]
-[ext_resource type="PackedScene" uid="uid://bpnsuu5mm07j1" path="res://character/pea_shooter/pea_shooter.tscn" id="2_h7iqs"]
 [ext_resource type="PackedScene" uid="uid://3sunbxlrsbwf" path="res://character/normal_zombie/normal_zombie.tscn" id="3_4fuuu"]
 [ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/background/background.tscn" id="6_dakft"]
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
@@ -49,20 +48,27 @@ shape = SubResource("WorldBoundaryShape2D_g4w65")
 
 [node name="Plants" type="Node2D" parent="GameLayer" unique_id=940192337]
 
-[node name="PeaShooter4" parent="GameLayer/Plants" unique_id=1633535432 instance=ExtResource("2_h7iqs")]
-position = Vector2(536, 1130)
-scale = Vector2(-4.2, 4.2)
-
-[node name="PeaShooter5" parent="GameLayer/Plants" unique_id=1629079252 instance=ExtResource("2_h7iqs")]
-position = Vector2(637, 1133)
-scale = Vector2(-4.2, 4.2)
-
 [node name="BulletsContainer" type="Node2D" parent="GameLayer" unique_id=898868171]
 
 [node name="Zombies" type="Node2D" parent="GameLayer" unique_id=651033751]
 
-[node name="NormalZombie206" parent="GameLayer/Zombies" unique_id=2033389430 instance=ExtResource("3_4fuuu")]
-position = Vector2(3339, 1216)
+[node name="NormalZombie" parent="GameLayer/Zombies" unique_id=1444058402 instance=ExtResource("3_4fuuu")]
+position = Vector2(3014, 1167)
+
+[node name="NormalZombie2" parent="GameLayer/Zombies" unique_id=171364124 instance=ExtResource("3_4fuuu")]
+position = Vector2(2492, 1116)
+
+[node name="NormalZombie3" parent="GameLayer/Zombies" unique_id=1478630376 instance=ExtResource("3_4fuuu")]
+position = Vector2(1305, 1147)
+
+[node name="NormalZombie4" parent="GameLayer/Zombies" unique_id=1664671534 instance=ExtResource("3_4fuuu")]
+position = Vector2(-2026, 1111)
+
+[node name="NormalZombie5" parent="GameLayer/Zombies" unique_id=1291263870 instance=ExtResource("3_4fuuu")]
+position = Vector2(-2573, 1126)
+
+[node name="NormalZombie6" parent="GameLayer/Zombies" unique_id=1724831045 instance=ExtResource("3_4fuuu")]
+position = Vector2(-3228, 1193)
 
 [node name="Dave" parent="GameLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
 
@@ -75,9 +81,14 @@ position_smoothing_enabled = true
 [node name="MainGameUI" parent="UILayer" unique_id=140503602 instance=ExtResource("7_u5opy")]
 
 [node name="Timer" type="Timer" parent="." unique_id=2094729104]
-wait_time = 0.1
+wait_time = 0.5
 one_shot = true
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1870180326]
+process_callback = 0
+autostart = true
 
 [connection signal="deploy" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="GameLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

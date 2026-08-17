@@ -7,10 +7,16 @@ extends Node2D
 @onready var tilemap_ladder: TileMapLayer = $GameLayer/TileMap/Ladder
 
 
+@export var zombie_tide = [
+	Tide.new(30.0, 10.0, 5, {GloableEnum.ZombieType.NORMAL: 1})
+]
+
+
 var distance_map: Array[Array]
 var in_dit_map_cooldown = false
 var map_used_rect: Rect2i
 var is_creating_char = false
+var token = 0.0
 
 var last_dave_grid_position = Vector2i(0, 0)
 var dave_grid_position = Vector2i(0, 0)
@@ -60,6 +66,20 @@ class MinHeap:
 
 	func is_empty() -> bool:
 		return data.is_empty()
+
+
+class Tide:
+	var token: float
+	var min_keep_token: float
+	var max_time: float
+	var available_zombie: Dictionary = {}
+	
+	func _init(token: float, min_keep_token: float, max_time: float, available_zombie: Dictionary) -> void:
+		token = token
+		min_keep_token = min_keep_token
+		max_time = max_time
+		available_zombie = available_zombie
+
 
 func _ready() -> void:
 	map_used_rect = get_map_used_rect()
@@ -284,3 +304,7 @@ func _on_main_game_ui_deploy(destination: Vector2) -> void:
 		$GameLayer/Plants.add_child(plant)
 		if destination.x < 0:
 			plant.scale.x *= -1
+
+
+func _on_spawn_timer_timeout() -> void:
+	$GameLayer/TileMap/ZombieSpawn/Spawn1
