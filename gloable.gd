@@ -12,3 +12,7 @@ enum PlantType {
 enum ZombieType {
 	NORMAL,
 }
+
+var zombie_token = {
+	ZombieType.NORMAL: 5.0
+}

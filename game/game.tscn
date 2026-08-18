@@ -86,7 +86,7 @@ one_shot = true
 
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1870180326]
 process_callback = 0
-autostart = true
+one_shot = true
 
 [connection signal="deploy" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="GameLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]

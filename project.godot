@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-GloableEnum="*uid://cody3gjit2lee"
+Gloable="*uid://cody3gjit2lee"
 
 [display]
 

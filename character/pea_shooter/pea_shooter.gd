@@ -28,7 +28,7 @@ func shoot():
 	bullet.global_rotation = global_rotation
 
 
-func take_damage(value: float, type: GloableEnum.DamageType) -> void:
+func take_damage(value: float, type: Gloable.DamageType) -> void:
 	health -= 1
 	start_white_flash()
 	

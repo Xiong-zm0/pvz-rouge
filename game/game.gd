@@ -8,7 +8,9 @@ extends Node2D
 
 
 @export var zombie_tide = [
-	Tide.new(30.0, 10.0, 5, {GloableEnum.ZombieType.NORMAL: 1})
+	Tide.new(0, 0, 10.0, []),
+	Tide.new(30.0, 10.0, 5.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(30.0, 20.0, 5.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
 ]
 
 
@@ -17,6 +19,7 @@ var in_dit_map_cooldown = false
 var map_used_rect: Rect2i
 var is_creating_char = false
 var token = 0.0
+var tide: Tide
 
 var last_dave_grid_position = Vector2i(0, 0)
 var dave_grid_position = Vector2i(0, 0)
@@ -72,19 +75,23 @@ class Tide:
 	var token: float
 	var min_keep_token: float
 	var max_time: float
-	var available_zombie: Dictionary = {}
+	var available_zombie: Array[Dictionary] = []
 	
-	func _init(token: float, min_keep_token: float, max_time: float, available_zombie: Dictionary) -> void:
-		token = token
-		min_keep_token = min_keep_token
-		max_time = max_time
-		available_zombie = available_zombie
+	func _init(token: float, min_keep_token: float, max_time: float, available_zombie: Array[Dictionary]) -> void:
+		self.token = token
+		self.min_keep_token = min_keep_token
+		self.max_time = max_time
+		self.available_zombie = available_zombie
 
 
 func _ready() -> void:
 	map_used_rect = get_map_used_rect()
 	set_boundaries()
 	set_camera_limit()
+	
+	tide = zombie_tide.pop_front()
+	set_tide()
+	
 	refresh_distance_map()
 
 
@@ -107,6 +114,23 @@ func set_camera_limit():
 		map_used_rect.position.y + map_used_rect.size.y
 	) * 96
 
+func set_tide():
+	token += tide.token
+	
+	var t_w = 0.0
+	for type in tide.available_zombie:
+		t_w += type.weight
+	
+	while token > 0:
+		var r = randf() * t_w
+		for type in tide.available_zombie:
+			r -= type.weight
+			if r < 0:
+				token -= Gloable.zombie_token[type.zombie]
+				print(type.zombie)
+				break
+	
+	$SpawnTimer.start(tide.max_time)
 
 func refresh_distance_map():
 	distance_map = []
@@ -307,4 +331,9 @@ func _on_main_game_ui_deploy(destination: Vector2) -> void:
 
 
 func _on_spawn_timer_timeout() -> void:
-	$GameLayer/TileMap/ZombieSpawn/Spawn1
+	print("tide end")
+	tide = zombie_tide.pop_front()
+	if tide:
+		set_tide()
+	else:
+		print("game ending step")
