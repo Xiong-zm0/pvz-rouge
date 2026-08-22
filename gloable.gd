@@ -13,6 +13,9 @@ enum ZombieType {
 	NORMAL,
 }
 
-var zombie_token = {
-	ZombieType.NORMAL: 5.0
+var char_data = {
+	ZombieType.NORMAL: {
+		"token": 5.0,
+		"char_path": "res://character/normal_zombie/normal_zombie.tscn",
+	}
 }

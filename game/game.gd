@@ -9,8 +9,68 @@ extends Node2D
 
 @export var zombie_tide = [
 	Tide.new(0, 0, 10.0, []),
-	Tide.new(30.0, 10.0, 5.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(30.0, 20.0, 5.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 10.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
 ]
 
 
@@ -126,8 +186,12 @@ func set_tide():
 		for type in tide.available_zombie:
 			r -= type.weight
 			if r < 0:
-				token -= Gloable.zombie_token[type.zombie]
-				print(type.zombie)
+				token -= Gloable.char_data[type.zombie]["token"]
+				var zombie = load(Gloable.char_data[type.zombie]["char_path"])
+				zombie = zombie.instantiate()
+				zombie.position = $GameLayer/SpawnPoint/Land2.position
+				$GameLayer/Zombies.add_child(zombie)
+				print(zombie)
 				break
 	
 	$SpawnTimer.start(tide.max_time)
