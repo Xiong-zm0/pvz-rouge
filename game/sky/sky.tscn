@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://daajvb78b2wif"]
 
-[ext_resource type="Script" uid="uid://cjyi7totgswl2" path="res://game/background/background.gd" id="1_hvye4"]
+[ext_resource type="Script" uid="uid://cjyi7totgswl2" path="res://game/sky/sky.gd" id="1_7t48b"]
 
-[node name="Background" type="Node2D" unique_id=946851963]
-script = ExtResource("1_hvye4")
+[node name="Sky" type="Node2D" unique_id=946851963]
+script = ExtResource("1_7t48b")
 
 [node name="FarParallax2D" type="Parallax2D" parent="." unique_id=460219309]
 scroll_scale = Vector2(0, 0)
@@ -14,7 +14,7 @@ anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 
-[node name="Sky" type="ColorRect" parent="FarParallax2D/Control" unique_id=591504980]
+[node name="Air" type="ColorRect" parent="FarParallax2D/Control" unique_id=591504980]
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 1
 anchors_preset = 15

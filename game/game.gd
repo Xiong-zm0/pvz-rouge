@@ -1,10 +1,10 @@
 extends Node2D
 
 
-@onready var dave = $GameLayer/Dave
-@onready var tilemap_block: TileMapLayer = $GameLayer/TileMap/Block
-@onready var tilemap_water: TileMapLayer = $GameLayer/TileMap/Water
-@onready var tilemap_ladder: TileMapLayer = $GameLayer/TileMap/Ladder
+@onready var dave = $EntitiesLayer/Dave
+@onready var tilemap_block: TileMapLayer = $WorldLayer/TileMap/Block
+@onready var tilemap_water: TileMapLayer = $WorldLayer/TileMap/Water
+@onready var tilemap_ladder: TileMapLayer = $WorldLayer/TileMap/Ladder
 
 
 @export var zombie_tide = [
@@ -156,21 +156,21 @@ func _ready() -> void:
 
 
 func set_boundaries():
-	$GameLayer/Boundry/Left.shape.distance = map_used_rect.position.x * 96
-	$GameLayer/Boundry/Right.shape.distance = - (
+	$WorldLayer/Boundry/Left.shape.distance = map_used_rect.position.x * 96
+	$WorldLayer/Boundry/Right.shape.distance = - (
 		map_used_rect.position.x + map_used_rect.size.x
 	) * 96
-	$GameLayer/Boundry/Buttom.shape.distance = - 75 - (
+	$WorldLayer/Boundry/Buttom.shape.distance = - 75 - (
 		map_used_rect.position.y + map_used_rect.size.y
 	) * 96
 
 
 func set_camera_limit():
-	$GameLayer/Dave/Camera2D.limit_left = map_used_rect.position.x * 96
-	$GameLayer/Dave/Camera2D.limit_right = (
+	$EntitiesLayer/Dave/Camera2D.limit_left = map_used_rect.position.x * 96
+	$EntitiesLayer/Dave/Camera2D.limit_right = (
 		map_used_rect.position.x + map_used_rect.size.x
 	) * 96
-	$GameLayer/Dave/Camera2D.limit_bottom = 75 + (
+	$EntitiesLayer/Dave/Camera2D.limit_bottom = 75 + (
 		map_used_rect.position.y + map_used_rect.size.y
 	) * 96
 
@@ -189,12 +189,12 @@ func set_tide():
 				token -= Gloable.char_data[type.zombie]["token"]
 				var zombie = load(Gloable.char_data[type.zombie]["char_path"])
 				zombie = zombie.instantiate()
-				zombie.position = $GameLayer/SpawnPoint/Land2.position
-				$GameLayer/Zombies.add_child(zombie)
+				zombie.position = $WorldLayer/SpawnPoint/Land2.position
+				$EntitiesLayer/Zombies.add_child(zombie)
 				print(zombie)
 				break
 	
-	$SpawnTimer.start(tide.max_time)
+	$Managers/SpawnTimer.start(tide.max_time)
 
 func refresh_distance_map():
 	distance_map = []
@@ -352,7 +352,7 @@ func _physics_process(_delta: float) -> void:
 			last_dave_grid_position = dave_grid_position
 			refresh_distance_map()
 			in_dit_map_cooldown = true
-			$Timer.start()
+			$Managers/Timer.start()
 	
 	#if Input.is_action_just_pressed("ui_accept"):
 		#print(dave_grid_position)
@@ -389,7 +389,7 @@ func _on_main_game_ui_deploy(destination: Vector2) -> void:
 	if %MouseTip.is_deploying:
 		var plant = %MouseTip.char.instantiate()
 		plant.position = %MouseTip.point_position * 96 + Vector2(48, 96 + 48 + 27)
-		$GameLayer/Plants.add_child(plant)
+		$EntitiesLayer/Plants.add_child(plant)
 		if destination.x < 0:
 			plant.scale.x *= -1
 

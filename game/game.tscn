@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bi7bc7sevf3st" path="res://game/game.gd" id="1_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://qa8enfe3cpgx" path="res://character/dave/dave.tscn" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://dv2g2gus3do0d" path="res://game/map/hourse.tscn" id="1_vasa2"]
-[ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/background/background.tscn" id="6_dakft"]
+[ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/sky/sky.tscn" id="6_dakft"]
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
 [ext_resource type="PackedScene" uid="uid://cehqlxkxwki1a" path="res://game/ui/mouse_tip.tscn" id="7_y36n6"]
 
@@ -19,65 +19,70 @@ distance = 3552.0
 [node name="Game" type="Node2D" unique_id=1867746358]
 script = ExtResource("1_dxrkv")
 
-[node name="GameLayer" type="CanvasLayer" parent="." unique_id=1485629550]
+[node name="WorldLayer" type="CanvasLayer" parent="." unique_id=1391646866]
 follow_viewport_enabled = true
 
-[node name="Background" parent="GameLayer" unique_id=946851963 instance=ExtResource("6_dakft")]
+[node name="Sky" parent="WorldLayer" unique_id=946851963 instance=ExtResource("6_dakft")]
 
-[node name="TileMap" parent="GameLayer" unique_id=1934480823 instance=ExtResource("1_vasa2")]
+[node name="TileMap" parent="WorldLayer" unique_id=1934480823 instance=ExtResource("1_vasa2")]
 position = Vector2(0, 75)
 
-[node name="MouseTip" parent="GameLayer/TileMap" unique_id=142417328 instance=ExtResource("7_y36n6")]
+[node name="MouseTip" parent="WorldLayer/TileMap" unique_id=142417328 instance=ExtResource("7_y36n6")]
 unique_name_in_owner = true
 position = Vector2(0, -12.5)
 scale = Vector2(0.6666667, 0.6666667)
 
-[node name="Boundry" type="StaticBody2D" parent="GameLayer" unique_id=313265894]
+[node name="Boundry" type="StaticBody2D" parent="WorldLayer" unique_id=313265894]
 collision_layer = 8
 collision_mask = 0
 
-[node name="Left" type="CollisionShape2D" parent="GameLayer/Boundry" unique_id=1995998568]
+[node name="Left" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=1995998568]
 shape = SubResource("WorldBoundaryShape2D_1igj1")
 
-[node name="Right" type="CollisionShape2D" parent="GameLayer/Boundry" unique_id=2091631511]
+[node name="Right" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=2091631511]
 shape = SubResource("WorldBoundaryShape2D_q303s")
 
-[node name="Buttom" type="CollisionShape2D" parent="GameLayer/Boundry" unique_id=1937441684]
+[node name="Buttom" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=1937441684]
 shape = SubResource("WorldBoundaryShape2D_g4w65")
 
-[node name="Plants" type="Node2D" parent="GameLayer" unique_id=940192337]
+[node name="SpawnPoint" type="Node2D" parent="WorldLayer" unique_id=2055374250]
 
-[node name="BulletsContainer" type="Node2D" parent="GameLayer" unique_id=898868171]
-
-[node name="Zombies" type="Node2D" parent="GameLayer" unique_id=651033751]
-
-[node name="Dave" parent="GameLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
-
-[node name="Camera2D" type="Camera2D" parent="GameLayer/Dave" unique_id=726192746]
-process_callback = 0
-position_smoothing_enabled = true
-
-[node name="SpawnPoint" type="Node2D" parent="GameLayer" unique_id=2055374250]
-
-[node name="Land1" type="Marker2D" parent="GameLayer/SpawnPoint" unique_id=648136667]
+[node name="Land1" type="Marker2D" parent="WorldLayer/SpawnPoint" unique_id=648136667]
 position = Vector2(-3427, 1403)
 
-[node name="Land2" type="Marker2D" parent="GameLayer/SpawnPoint" unique_id=715143255]
+[node name="Land2" type="Marker2D" parent="WorldLayer/SpawnPoint" unique_id=715143255]
 position = Vector2(3615, 1310)
+
+[node name="EntitiesLayer" type="CanvasLayer" parent="." unique_id=1485629550]
+follow_viewport_enabled = true
+
+[node name="Plants" type="Node2D" parent="EntitiesLayer" unique_id=940192337]
+
+[node name="BulletsContainer" type="Node2D" parent="EntitiesLayer" unique_id=898868171]
+
+[node name="Zombies" type="Node2D" parent="EntitiesLayer" unique_id=651033751]
+
+[node name="Dave" parent="EntitiesLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
+
+[node name="Camera2D" type="Camera2D" parent="EntitiesLayer/Dave" unique_id=726192746]
+process_callback = 0
+position_smoothing_enabled = true
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=157724871]
 
 [node name="MainGameUI" parent="UILayer" unique_id=140503602 instance=ExtResource("7_u5opy")]
 
-[node name="Timer" type="Timer" parent="." unique_id=2094729104]
-wait_time = 0.5
-one_shot = true
+[node name="Managers" type="Node2D" parent="." unique_id=446271264]
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id=1870180326]
+[node name="SpawnTimer" type="Timer" parent="Managers" unique_id=1870180326]
 process_callback = 0
 one_shot = true
 
+[node name="Timer" type="Timer" parent="Managers" unique_id=2094729104]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="deploy" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_deploy"]
-[connection signal="predeploy_char" from="UILayer/MainGameUI" to="GameLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
+[connection signal="timeout" from="Managers/SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="Managers/Timer" to="." method="_on_timer_timeout"]
