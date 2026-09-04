@@ -8,7 +8,7 @@ extends Node2D
 
 @onready var tide = $Managers/Tide
 @onready var way = $Managers/Way
-@onready var boundry = $Managers/Boundry
+@onready var boundary = $Managers/Boundary
 @onready var plant = $Managers/Plant
 @onready var map = $Managers/Map
 
@@ -23,7 +23,7 @@ var dave_grid_position = Vector2i(0, 0)
 func _ready() -> void:
 	map.set_map()
 	way.refresh_distance_map()
-	boundry.set_boundry()
+	boundary.set_boundary()
 
 
 func _physics_process(_delta: float) -> void:

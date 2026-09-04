@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
 [ext_resource type="PackedScene" uid="uid://cehqlxkxwki1a" path="res://game/ui/mouse_tip.tscn" id="7_y36n6"]
 [ext_resource type="Script" uid="uid://p757bs54khh8" path="res://game/way.gd" id="8_l8g03"]
-[ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/boundry.gd" id="9_3vho3"]
+[ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/boundary.gd" id="9_3vho3"]
 [ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/plant.gd" id="9_j8tme"]
 [ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/map.gd" id="11_3vho3"]
 
@@ -37,17 +37,17 @@ unique_name_in_owner = true
 position = Vector2(0, -12.5)
 scale = Vector2(0.6666667, 0.6666667)
 
-[node name="Boundry" type="StaticBody2D" parent="WorldLayer" unique_id=313265894]
+[node name="Boundary" type="StaticBody2D" parent="WorldLayer" unique_id=313265894]
 collision_layer = 8
 collision_mask = 0
 
-[node name="Left" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=1995998568]
+[node name="Left" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=1995998568]
 shape = SubResource("WorldBoundaryShape2D_1igj1")
 
-[node name="Right" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=2091631511]
+[node name="Right" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=2091631511]
 shape = SubResource("WorldBoundaryShape2D_q303s")
 
-[node name="Buttom" type="CollisionShape2D" parent="WorldLayer/Boundry" unique_id=1937441684]
+[node name="Buttom" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=1937441684]
 shape = SubResource("WorldBoundaryShape2D_g4w65")
 
 [node name="SpawnPoint" type="Node2D" parent="WorldLayer" unique_id=2055374250]
@@ -85,7 +85,7 @@ script = ExtResource("7_l8g03")
 [node name="Way" type="Node2D" parent="Managers" unique_id=1111652951]
 script = ExtResource("8_l8g03")
 
-[node name="Boundry" type="Node2D" parent="Managers" unique_id=537001880]
+[node name="Boundary" type="Node2D" parent="Managers" unique_id=537001880]
 script = ExtResource("9_3vho3")
 
 [node name="Plant" type="Node2D" parent="Managers" unique_id=550924380]
