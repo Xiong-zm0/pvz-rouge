@@ -107,19 +107,19 @@ func find_way() -> Vector2:
 	if target_damage_obj != null:
 		return Vector2(0, 0)
 	
-	var x = grid_position.x - game.map_used_rect.position.x
-	var y = grid_position.y - game.map_used_rect.position.y
-	if x < 0 or game.map_used_rect.size.x - 1 < x \
-		or y < 0 or game.map_used_rect.size.y - 1 < y:
-		print("error: normal_zombie try find way out of map", Vector2(x, y), game.map_used_rect.size)
+	var x = grid_position.x - game.map.map_used_rect.position.x
+	var y = grid_position.y - game.map.map_used_rect.position.y
+	if x < 0 or game.map.map_used_rect.size.x - 1 < x \
+		or y < 0 or game.map.map_used_rect.size.y - 1 < y:
+		print("error: normal_zombie try find way out of map", Vector2(x, y), game.map.map_used_rect.size)
 		return Vector2(0, 0)
 	
-	var curent_dis = game.distance_map[y][x]
+	var curent_dis = game.way.distance_map[y][x]
 	var resoult: Vector2 = Vector2(0, 0)
 	
-	if game.distance_map[y][x - 1] < curent_dis:
+	if game.way.distance_map[y][x - 1] < curent_dis:
 		resoult.x = -1
-	elif game.distance_map[y][x + 1] < curent_dis:
+	elif game.way.distance_map[y][x + 1] < curent_dis:
 		resoult.x = 1
 	else:
 		var d_x = posmod(global_position.x, TILE_SIZE)
@@ -129,11 +129,11 @@ func find_way() -> Vector2:
 			resoult.x = 1
 		
 		for i in range(y - 1, -1, -1):
-			var distance_map_i_x = game.distance_map[i][x]
+			var distance_map_i_x = game.way.distance_map[i][x]
 			if distance_map_i_x == INF:
 				break
 		
-			if game.distance_map[i][x - 1] < distance_map_i_x:
+			if game.way.distance_map[i][x - 1] < distance_map_i_x:
 				if d_x > 36:
 					resoult.x = -1
 				elif d_x < 34:
@@ -146,7 +146,7 @@ func find_way() -> Vector2:
 				else:
 					need_as_ladder = true
 				break
-			elif game.distance_map[i][x + 1] < distance_map_i_x:
+			elif game.way.distance_map[i][x + 1] < distance_map_i_x:
 				if d_x < TILE_SIZE - 36:
 					resoult.x = 1
 				elif d_x > TILE_SIZE - 34:
@@ -160,11 +160,11 @@ func find_way() -> Vector2:
 					need_as_ladder = true
 				break
 	
-	if game.distance_map[y - 1][x] < curent_dis:
+	if game.way.distance_map[y - 1][x] < curent_dis:
 		resoult.y = -1.0
-	elif y + 1 >= len(game.distance_map):
+	elif y + 1 >= len(game.way.distance_map):
 		resoult.y = 1.0
-	elif game.distance_map[y + 1][x] < curent_dis:
+	elif game.way.distance_map[y + 1][x] < curent_dis:
 		resoult.y = 1.0
 		
 	return resoult
