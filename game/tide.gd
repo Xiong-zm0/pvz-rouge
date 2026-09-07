@@ -5,6 +5,7 @@ extends Node2D
 
 
 var tide: Tide
+var token = 0.0
 
 
 class Tide:
@@ -21,13 +22,13 @@ class Tide:
 
 
 @export var zombie_tide = [
-	Tide.new(0, 0, 10.0, []),
-	Tide.new(10.0, 10.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
-	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(0, 0, 20.0, []),
+	Tide.new(10.0, 10.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
+	Tide.new(10.0, 20.0, 1.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
 	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
 	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
 	Tide.new(10.0, 20.0, 2.0, [{"zombie": Gloable.ZombieType.NORMAL, "weight": 5.0}]),
@@ -94,18 +95,18 @@ func _ready() -> void:
 
 
 func set_tide():
-	game.token += tide.token
+	token += tide.token
 	
 	var t_w = 0.0
 	for type in tide.available_zombie:
 		t_w += type.weight
 	
-	while game.token > 0:
+	while token > 0:
 		var r = randf() * t_w
 		for type in tide.available_zombie:
 			r -= type.weight
 			if r < 0:
-				game.token -= Gloable.char_data[type.zombie]["token"]
+				token -= Gloable.char_data[type.zombie]["token"]
 				var zombie = load(Gloable.char_data[type.zombie]["char_path"])
 				zombie = zombie.instantiate()
 				zombie.position = game.get_node("WorldLayer/SpawnPoint/Land2").position

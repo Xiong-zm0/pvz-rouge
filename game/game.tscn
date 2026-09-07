@@ -24,8 +24,7 @@ distance = 3552.0
 [node name="Game" type="Node2D" unique_id=1867746358]
 script = ExtResource("1_dxrkv")
 
-[node name="WorldLayer" type="CanvasLayer" parent="." unique_id=1391646866]
-follow_viewport_enabled = true
+[node name="WorldLayer" type="Node2D" parent="." unique_id=2005994590]
 
 [node name="Sky" parent="WorldLayer" unique_id=946851963 instance=ExtResource("6_dakft")]
 
@@ -58,8 +57,7 @@ position = Vector2(-3427, 1403)
 [node name="Land2" type="Marker2D" parent="WorldLayer/SpawnPoint" unique_id=715143255]
 position = Vector2(3615, 1310)
 
-[node name="EntitiesLayer" type="CanvasLayer" parent="." unique_id=1485629550]
-follow_viewport_enabled = true
+[node name="EntitiesLayer" type="Node2D" parent="." unique_id=1533377552]
 
 [node name="Plants" type="Node2D" parent="EntitiesLayer" unique_id=940192337]
 
@@ -102,7 +100,7 @@ one_shot = true
 wait_time = 0.5
 one_shot = true
 
-[connection signal="deploy" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_deploy"]
+[connection signal="deploy" from="UILayer/MainGameUI" to="Managers/Plant" method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="timeout" from="Managers/SpawnTimer" to="Managers/Tide" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="Managers/Timer" to="." method="_on_timer_timeout"]

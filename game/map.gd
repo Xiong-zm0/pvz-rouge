@@ -7,14 +7,6 @@ extends Node2D
 var map_used_rect: Rect2i
 
 
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-func _process(delta: float) -> void:
-	pass
-
-
 func set_map():
 	map_used_rect = get_map_used_rect()
 

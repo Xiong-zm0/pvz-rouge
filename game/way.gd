@@ -5,6 +5,8 @@ extends Node2D
 
 
 var distance_map: Array[Array]
+var last_dave_grid_position = Vector2i(0, 0)
+var dave_grid_position = Vector2i(0, 0)
 
 
 class MinHeap:
@@ -56,12 +58,13 @@ class MinHeap:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not game.in_dit_map_cooldown:
-		if (game.last_dave_grid_position != game.dave_grid_position):
-			game.tilemap_block.get_cell_tile_data(game.dave_grid_position) # is the tile cell under char foot
-			game.last_dave_grid_position = game.dave_grid_position
+		dave_grid_position = Vector2i(floor(game.dave.global_position/96))
+		if last_dave_grid_position != dave_grid_position:
+			last_dave_grid_position = dave_grid_position
+			game.tilemap_block.get_cell_tile_data(dave_grid_position) # is the tile cell under char foot
 			refresh_distance_map()
 			game.in_dit_map_cooldown = true
-			$Managers/Timer.start()
+			game.get_node("Managers/Timer").start()
 
 
 func refresh_distance_map():
@@ -72,8 +75,8 @@ func refresh_distance_map():
 			t.push_back(INF)
 		distance_map.push_back(t)
 	
-	var x = game.dave_grid_position.x - game.map.map_used_rect.position.x
-	var y = game.dave_grid_position.y - game.map.map_used_rect.position.y
+	var x = dave_grid_position.x - game.map.map_used_rect.position.x
+	var y = dave_grid_position.y - game.map.map_used_rect.position.y
 	
 	if x < 0 or game.map.map_used_rect.size.x - 1 < x \
 		or y < 0 or game.map.map_used_rect.size.y - 1 < y:

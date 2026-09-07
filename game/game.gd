@@ -14,23 +14,17 @@ extends Node2D
 
 var in_dit_map_cooldown = false
 var is_creating_char = false
-var token = 0.0
-
-var last_dave_grid_position = Vector2i(0, 0)
-var dave_grid_position = Vector2i(0, 0)
 
 
 func _ready() -> void:
 	map.set_map()
 	way.refresh_distance_map()
 	boundary.set_boundary()
+	plant.set_plant()
 
 
 func _physics_process(_delta: float) -> void:
-	if not in_dit_map_cooldown:
-		dave_grid_position = Vector2i(floor(dave.global_position/96))
-		if (last_dave_grid_position != dave_grid_position):
-			last_dave_grid_position = dave_grid_position
+	pass
 
 	#if Input.is_action_just_pressed("ui_accept"):
 		#print(dave_grid_position)
@@ -61,12 +55,3 @@ func _physics_process(_delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	in_dit_map_cooldown = false
-
-
-func _on_main_game_ui_deploy(destination: Vector2) -> void:
-	if %MouseTip.is_deploying:
-		var plant = %MouseTip.char.instantiate()
-		plant.position = %MouseTip.point_position * 96 + Vector2(48, 96 + 48 + 27)
-		$EntitiesLayer/Plants.add_child(plant)
-		if destination.x < 0:
-			plant.scale.x *= -1
