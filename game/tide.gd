@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 
 @onready var game = get_parent().get_parent()

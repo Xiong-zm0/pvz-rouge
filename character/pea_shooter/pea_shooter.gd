@@ -46,5 +46,11 @@ func start_white_flash():
 	flash_tween.tween_property(self, "modulate", Color(1, 1, 1), 0.3)
 
 
+func check_position_validity(position, map) -> bool:
+	map[0][0] = "a"
+	print(map[0])
+	return false
+
+
 func _on_timer_timeout() -> void:
 	out_cool_time = true

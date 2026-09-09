@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 
 @onready var game = get_parent().get_parent()
@@ -28,4 +28,4 @@ func get_map_used_rect() -> Rect2i:
 		min_y = min(min_y, rect.position.y)
 		max_x = maxi(max_x, end_pos.x)
 		max_y = maxi(max_y, end_pos.y)
-	return Rect2i(min_x, min_y, max_x - min_x, max_y - min_y)
+	return Rect2i(min_x, min_y - 10, max_x - min_x, max_y - min_y + 10)

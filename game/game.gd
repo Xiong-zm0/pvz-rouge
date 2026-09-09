@@ -9,7 +9,7 @@ extends Node2D
 @onready var tide = $Managers/Tide
 @onready var way = $Managers/Way
 @onready var boundary = $Managers/Boundary
-@onready var plant = $Managers/Plant
+@onready var static_entity = $Managers/StaticEntity
 @onready var map = $Managers/Map
 
 var in_dit_map_cooldown = false
@@ -20,7 +20,7 @@ func _ready() -> void:
 	map.set_map()
 	way.refresh_distance_map()
 	boundary.set_boundary()
-	plant.set_plant()
+	static_entity.set_plant()
 
 
 func _physics_process(_delta: float) -> void:

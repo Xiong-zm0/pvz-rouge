@@ -1,7 +1,6 @@
 extends Node
 
 
-
 @export var char: PackedScene
 @export var char_size: Vector2
 @export var cost: float

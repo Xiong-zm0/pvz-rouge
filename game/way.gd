@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 
 @onready var game = get_parent().get_parent()
@@ -55,7 +55,6 @@ class MinHeap:
 		return data.is_empty()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not game.in_dit_map_cooldown:
 		dave_grid_position = Vector2i(floor(game.dave.global_position/96))
