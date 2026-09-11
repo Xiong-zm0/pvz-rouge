@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cou63u7nx76hs"]
+
+[ext_resource type="Script" uid="uid://cp3r3u2qxmn8d" path="res://character/cards.gd" id="1_gf0fn"]
+[ext_resource type="PackedScene" uid="uid://bw5xr046lhe2r" path="res://character/flower_pot/flower_pot.tscn" id="2_337in"]
+[ext_resource type="Texture2D" uid="uid://djyiyvrtaafxv" path="res://assets/ui/card_plant.png" id="3_gq3cy"]
+[ext_resource type="Texture2D" uid="uid://civxiwqwiujn" path="res://assets/flower_pot.png" id="4_sd2nn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_34hpn"]
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[node name="FlowerPotCard" type="PanelContainer" unique_id=1719246551]
+custom_minimum_size = Vector2(101.029, 136)
+offset_right = 101.029
+offset_bottom = 136.0
+script = ExtResource("1_gf0fn")
+char = ExtResource("2_337in")
+char_size = Vector2(1, 1)
+cost = 25.0
+cooldown = 3.0
+
+[node name="Background" type="TextureRect" parent="." unique_id=286301416]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("3_gq3cy")
+stretch_mode = 5
+
+[node name="Char" type="Control" parent="." unique_id=1264700789]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Char" unique_id=540107151]
+texture_filter = 1
+layout_mode = 0
+offset_left = 19.999996
+offset_top = 29.999998
+offset_right = 59.999996
+offset_bottom = 70.0
+scale = Vector2(1.68, 1.68)
+texture = ExtResource("4_sd2nn")
+stretch_mode = 5
+
+[node name="Cost" type="Control" parent="." unique_id=1727603902]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Cost" unique_id=656755786]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 98.0
+offset_right = 66.0
+offset_bottom = 137.0
+text = "999"
+label_settings = SubResource("LabelSettings_34hpn")
+horizontal_alignment = 2

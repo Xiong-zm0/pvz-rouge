@@ -18,7 +18,6 @@ func set_plant():
 				"base": null,
 				"wrap": null,
 				"root": null,
-				"lily": null,
 			})
 		entity_used_rect.push_back(t)
 
@@ -26,14 +25,13 @@ func set_plant():
 func _on_main_game_ui_deploy(destination: Vector2) -> void:
 	if is_deploying:
 		var entity = card_resource.instantiate().char.instantiate()
-		if entity.check_position_validity(%MouseTip.point_position, entity_used_rect):
-			print(true)
-		
-		print("\n\n", entity_used_rect[0])
-		entity.position = %MouseTip.point_position * 96 + Vector2(48, 96 + 48 + 27)
-		game.get_node("EntitiesLayer/Plants").add_child(entity)
-		if destination.x < 0:
-			entity.scale.x *= -1
+		var point_position = %MouseTip.point_position - game.map.map_used_rect.position
+		if entity.check_position_validity(point_position, entity_used_rect, game):
+			entity.set_in_entity_used_rect(point_position, entity_used_rect)
+			entity.position = %MouseTip.point_position * 96 + Vector2i(48, 96 + 48 + 27)
+			game.get_node("EntitiesLayer/Plants").add_child(entity)
+			if destination.x < 0:
+				entity.scale.x *= -1
 
 
 func _on_main_game_ui_predeploy_char(is_start: bool, card_resource: Resource) -> void:
