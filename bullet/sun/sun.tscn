@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b6qpl8hpo8wnw"]
+
+[ext_resource type="Texture2D" uid="uid://dt4qgl483g8rx" path="res://assets/shine.png" id="1_o0kxn"]
+[ext_resource type="Texture2D" uid="uid://8r21nbuwonxp" path="res://assets/sun.png" id="2_jxotw"]
+
+[sub_resource type="Animation" id="Animation_1n83y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunShine:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ot0ct"]
+resource_name = "shine"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SunShine:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f5c7p"]
+_data = {
+&"RESET": SubResource("Animation_1n83y"),
+&"shine": SubResource("Animation_ot0ct")
+}
+
+[node name="Sun" type="Node2D" unique_id=75607684]
+scale = Vector2(4, 4)
+
+[node name="SunShine" type="Sprite2D" parent="." unique_id=1895203203]
+texture_filter = 1
+texture = ExtResource("1_o0kxn")
+
+[node name="Sun" type="Sprite2D" parent="." unique_id=1496890942]
+texture_filter = 1
+texture = ExtResource("2_jxotw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=254484186]
+libraries/ = SubResource("AnimationLibrary_f5c7p")

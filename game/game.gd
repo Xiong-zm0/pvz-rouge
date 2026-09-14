@@ -12,6 +12,7 @@ extends Node2D
 @onready var static_entity = $Managers/StaticEntity
 @onready var map = $Managers/Map
 @onready var sun = $Managers/Sun
+@onready var time = $Managers/Time
 
 var in_dit_map_cooldown = false
 var is_creating_char = false

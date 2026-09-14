@@ -5,7 +5,7 @@ extends StaticBody2D
 @export var health: float
 @export var sun_value: float = 100
 
-var bullet_scene = preload("res://bullet/green_pea.tscn")
+var bullet_scene = preload("res://bullet/green_pea/green_pea.tscn")
 var bullets_container
 var out_cool_time = true
 var flash_tween

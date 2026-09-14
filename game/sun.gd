@@ -10,8 +10,18 @@ signal sun_amount_changed(sun_amount)
 var sun_amount = 0.0
 
 
+func updata_sky_sun() -> bool:
+	if game.time.time > 6 and game.time.time < 18:
+		$Timer.start()
+		return true
+	else:
+		$Timer.stop()
+		return false
+
+
 func set_sun(amount: float):
 	sun_amount = amount
+	updata_sky_sun()
 	sun_amount_changed.emit(sun_amount)
 
 
@@ -27,3 +37,7 @@ func try_spend_sun(amount: float) -> bool:
 func collect_sun(amount: float):
 	sun_amount += amount
 	sun_amount_changed.emit(sun_amount)
+
+
+func _on_timer_timeout() -> void:
+	collect_sun(50)

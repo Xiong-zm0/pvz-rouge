@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://da6pg4ul0lc4m"]
 
-[ext_resource type="Script" uid="uid://bhswqp011jjbf" path="res://bullet/green_pea.gd" id="1_6rqbb"]
+[ext_resource type="Script" uid="uid://bhswqp011jjbf" path="res://bullet/green_pea/green_pea.gd" id="1_6rqbb"]
 [ext_resource type="Texture2D" uid="uid://brbrsasfkocth" path="res://assets/green_pea.png" id="2_mx4vk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ebj3j"]

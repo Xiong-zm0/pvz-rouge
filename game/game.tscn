@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bi7bc7sevf3st" path="res://game/game.gd" id="1_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://qa8enfe3cpgx" path="res://character/dave/dave.tscn" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://dv2g2gus3do0d" path="res://game/map/hourse.tscn" id="1_vasa2"]
+[ext_resource type="PackedScene" uid="uid://b6qpl8hpo8wnw" path="res://bullet/sun/sun.tscn" id="3_b686c"]
 [ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/sky/sky.tscn" id="6_dakft"]
 [ext_resource type="Script" uid="uid://bnev5qpie8e37" path="res://game/tide.gd" id="7_l8g03"]
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
@@ -12,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/static_entity.gd" id="9_j8tme"]
 [ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/map.gd" id="11_3vho3"]
 [ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/sun.gd" id="12_qf6n1"]
+[ext_resource type="Script" uid="uid://cg5exclq0uhg" path="res://game/time.gd" id="13_vsp63"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1igj1"]
 normal = Vector2(1, 0)
@@ -76,6 +78,8 @@ position_smoothing_enabled = true
 
 [node name="MainGameUI" parent="UILayer" unique_id=140503602 instance=ExtResource("7_u5opy")]
 
+[node name="Sun" parent="UILayer/MainGameUI" unique_id=75607684 instance=ExtResource("3_b686c")]
+
 [node name="Managers" type="Node" parent="." unique_id=1945725602]
 
 [node name="Tide" type="Node" parent="Managers" unique_id=975318304]
@@ -96,6 +100,12 @@ script = ExtResource("11_3vho3")
 [node name="Sun" type="Node" parent="Managers" unique_id=209160683]
 script = ExtResource("12_qf6n1")
 
+[node name="Timer" type="Timer" parent="Managers/Sun" unique_id=882556888]
+wait_time = 12.0
+
+[node name="Time" type="Node" parent="Managers" unique_id=5595320]
+script = ExtResource("13_vsp63")
+
 [node name="SpawnTimer" type="Timer" parent="Managers" unique_id=1870180326]
 process_callback = 0
 one_shot = true
@@ -108,5 +118,6 @@ one_shot = true
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_predeploy_char"]
 [connection signal="sun_amount_changed" from="Managers/Sun" to="UILayer/MainGameUI" method="_on_sun_sun_amount_changed"]
+[connection signal="timeout" from="Managers/Sun/Timer" to="Managers/Sun" method="_on_timer_timeout"]
 [connection signal="timeout" from="Managers/SpawnTimer" to="Managers/Tide" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="Managers/Timer" to="." method="_on_timer_timeout"]
