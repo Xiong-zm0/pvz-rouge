@@ -68,6 +68,7 @@ texture = ExtResource("2_s02qt")
 expand_mode = 3
 
 [node name="SunAmount" type="Label" parent="OpreationArea/LeftTop/MainBoard/SunTip" unique_id=2005691687]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 32.0
 offset_top = 102.0

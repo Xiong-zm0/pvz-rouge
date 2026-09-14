@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/boundary.gd" id="9_3vho3"]
 [ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/static_entity.gd" id="9_j8tme"]
 [ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/map.gd" id="11_3vho3"]
+[ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/sun.gd" id="12_qf6n1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1igj1"]
 normal = Vector2(1, 0)
@@ -92,6 +93,9 @@ script = ExtResource("9_j8tme")
 [node name="Map" type="Node" parent="Managers" unique_id=1414353563]
 script = ExtResource("11_3vho3")
 
+[node name="Sun" type="Node" parent="Managers" unique_id=209160683]
+script = ExtResource("12_qf6n1")
+
 [node name="SpawnTimer" type="Timer" parent="Managers" unique_id=1870180326]
 process_callback = 0
 one_shot = true
@@ -103,5 +107,6 @@ one_shot = true
 [connection signal="deploy" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_predeploy_char"]
+[connection signal="sun_amount_changed" from="Managers/Sun" to="UILayer/MainGameUI" method="_on_sun_sun_amount_changed"]
 [connection signal="timeout" from="Managers/SpawnTimer" to="Managers/Tide" method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="Managers/Timer" to="." method="_on_timer_timeout"]

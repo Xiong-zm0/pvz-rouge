@@ -3,6 +3,7 @@ extends StaticBody2D
 
 
 @export var health: float
+@export var sun_value: float = 25
 
 var flash_tween
 

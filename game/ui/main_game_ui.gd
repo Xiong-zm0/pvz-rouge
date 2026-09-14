@@ -80,3 +80,7 @@ func _on_deploy_button_gui_input(event: InputEvent) -> void:
 
 func _on_plant_button_pressed() -> void:
 	deploy.emit(Vector2(-1, 0))
+
+
+func _on_sun_sun_amount_changed(sun_amount: float) -> void:
+	%SunAmount.text = str(floori(sun_amount))

@@ -11,6 +11,7 @@ extends Node2D
 @onready var boundary = $Managers/Boundary
 @onready var static_entity = $Managers/StaticEntity
 @onready var map = $Managers/Map
+@onready var sun = $Managers/Sun
 
 var in_dit_map_cooldown = false
 var is_creating_char = false
@@ -21,6 +22,7 @@ func _ready() -> void:
 	way.refresh_distance_map()
 	boundary.set_boundary()
 	static_entity.set_plant()
+	sun.set_sun(1000.0)
 
 
 func _physics_process(_delta: float) -> void:

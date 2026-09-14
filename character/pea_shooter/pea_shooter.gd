@@ -3,6 +3,7 @@ extends StaticBody2D
 
 
 @export var health: float
+@export var sun_value: float = 100
 
 var bullet_scene = preload("res://bullet/green_pea.tscn")
 var bullets_container
@@ -61,7 +62,7 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 			tilemap_block_cell_bottom_dirt_type = tilemap_block_cell_bottom.get_custom_data("dirt_type")
 	
 	if plant_cell["base"] != null or \
-		plant_cell["root"] != null:
+		(plant_cell["root"] != null and not plant_cell["root"] is LilyPad):
 		print("has some entity")
 		return false
 		
