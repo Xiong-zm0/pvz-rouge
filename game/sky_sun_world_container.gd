@@ -9,12 +9,30 @@ func _on_child_entered_tree(node: Node2D) -> void:
 	var dave: CharacterBody2D = game.get_node("EntitiesLayer/Dave")
 	var left_top = - Vector2(
 		viewport_size.x * 0.9 / 2,
-		viewport_size.y * 0.9 / 2
+		1080 * 0.6 / 2
 	) + dave.position
-	var right_buttom = Vector2(
+	var right_bottom = Vector2(
 		viewport_size.x * 0.9 / 2,
 		0
 	) + dave.position
 	
-	node.position = right_buttom
+	var x = randf_range(left_top.x, right_bottom.x)
+	var y = randf_range(left_top.y, right_bottom.y)
+	
+	var sun_ui_container = game.get_node("UILayer/SunContainer")
+	
+	node.position = Vector2(x, y) - Vector2(0, 1080)
+	node.modulate = Color(1, 1, 1, 0)
 	var tween = create_tween()
+	tween.tween_property(node, "position", Vector2(x, y), 6) \
+		.set_trans(Tween.TRANS_SINE) \
+		.set_ease(Tween.EASE_OUT)
+	tween.parallel() \
+		.tween_property(node, "modulate", Color(1,1,1,1), 0.2)
+	tween.finished.connect(func():
+		node.position = Vector2(x, y) \
+			- game.dave.get_node("Camera2D").global_position \
+			+ get_viewport_rect().size / 2
+		node.reparent(sun_ui_container)	
+		game.sun.collect_sun(25)
+	)

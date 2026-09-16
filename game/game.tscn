@@ -51,7 +51,7 @@ shape = SubResource("WorldBoundaryShape2D_1igj1")
 [node name="Right" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=2091631511]
 shape = SubResource("WorldBoundaryShape2D_q303s")
 
-[node name="Buttom" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=1937441684]
+[node name="Bottom" type="CollisionShape2D" parent="WorldLayer/Boundary" unique_id=1937441684]
 shape = SubResource("WorldBoundaryShape2D_g4w65")
 
 [node name="SpawnPoint" type="Node2D" parent="WorldLayer" unique_id=2055374250]

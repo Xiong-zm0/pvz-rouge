@@ -14,7 +14,7 @@ func _set_boundaries_wall():
 	game.get_node("WorldLayer/Boundary/Right").shape.distance = - (
 		game.map.map_used_rect.position.x + game.map.map_used_rect.size.x
 	) * 96
-	game.get_node("WorldLayer/Boundary/Buttom").shape.distance = - 75 - (
+	game.get_node("WorldLayer/Boundary/Bottom").shape.distance = - 75 - (
 		game.map.map_used_rect.position.y + game.map.map_used_rect.size.y
 	) * 96
 
