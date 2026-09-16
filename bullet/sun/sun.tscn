@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b6qpl8hpo8wnw"]
 
+[ext_resource type="Script" uid="uid://d3vroaxjfvo3" path="res://bullet/sun/sun.gd" id="1_jxotw"]
 [ext_resource type="Texture2D" uid="uid://dt4qgl483g8rx" path="res://assets/shine.png" id="1_o0kxn"]
 [ext_resource type="Texture2D" uid="uid://8r21nbuwonxp" path="res://assets/sun.png" id="2_jxotw"]
 
@@ -43,6 +44,7 @@ _data = {
 
 [node name="Sun" type="Node2D" unique_id=75607684]
 scale = Vector2(4, 4)
+script = ExtResource("1_jxotw")
 
 [node name="SunShine" type="Sprite2D" parent="." unique_id=1895203203]
 texture_filter = 1

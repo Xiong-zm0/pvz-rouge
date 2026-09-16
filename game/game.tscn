@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://bi7bc7sevf3st" path="res://game/game.gd" id="1_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://qa8enfe3cpgx" path="res://character/dave/dave.tscn" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://dv2g2gus3do0d" path="res://game/map/hourse.tscn" id="1_vasa2"]
-[ext_resource type="PackedScene" uid="uid://b6qpl8hpo8wnw" path="res://bullet/sun/sun.tscn" id="3_b686c"]
 [ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/sky/sky.tscn" id="6_dakft"]
+[ext_resource type="Script" uid="uid://qb1ka10eex5q" path="res://game/sun_ui_container.gd" id="7_hb504"]
 [ext_resource type="Script" uid="uid://bnev5qpie8e37" path="res://game/tide.gd" id="7_l8g03"]
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
 [ext_resource type="PackedScene" uid="uid://cehqlxkxwki1a" path="res://game/ui/mouse_tip.tscn" id="7_y36n6"]
@@ -60,6 +60,8 @@ position = Vector2(-3427, 1403)
 [node name="Land2" type="Marker2D" parent="WorldLayer/SpawnPoint" unique_id=715143255]
 position = Vector2(3615, 1310)
 
+[node name="SunContainer" type="Node2D" parent="WorldLayer" unique_id=170487690]
+
 [node name="EntitiesLayer" type="Node2D" parent="." unique_id=1533377552]
 
 [node name="Plants" type="Node2D" parent="EntitiesLayer" unique_id=940192337]
@@ -78,7 +80,8 @@ position_smoothing_enabled = true
 
 [node name="MainGameUI" parent="UILayer" unique_id=140503602 instance=ExtResource("7_u5opy")]
 
-[node name="Sun" parent="UILayer/MainGameUI" unique_id=75607684 instance=ExtResource("3_b686c")]
+[node name="SunContainer" type="Node2D" parent="UILayer" unique_id=1344460210]
+script = ExtResource("7_hb504")
 
 [node name="Managers" type="Node" parent="." unique_id=1945725602]
 
@@ -117,6 +120,7 @@ one_shot = true
 [connection signal="deploy" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_predeploy_char"]
+[connection signal="child_entered_tree" from="UILayer/SunContainer" to="UILayer/SunContainer" method="_on_child_entered_tree"]
 [connection signal="sun_amount_changed" from="Managers/Sun" to="UILayer/MainGameUI" method="_on_sun_sun_amount_changed"]
 [connection signal="timeout" from="Managers/Sun/Timer" to="Managers/Sun" method="_on_timer_timeout"]
 [connection signal="timeout" from="Managers/SpawnTimer" to="Managers/Tide" method="_on_spawn_timer_timeout"]

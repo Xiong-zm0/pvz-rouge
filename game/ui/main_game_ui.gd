@@ -84,3 +84,7 @@ func _on_plant_button_pressed() -> void:
 
 func _on_sun_sun_amount_changed(sun_amount: float) -> void:
 	%SunAmount.text = str(floori(sun_amount))
+
+
+func get_sun_tip_global_rect() -> Rect2:
+	return $OpreationArea/LeftTop/MainBoard/SunTip.get_global_rect()

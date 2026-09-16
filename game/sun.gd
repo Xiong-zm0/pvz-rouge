@@ -40,4 +40,7 @@ func collect_sun(amount: float):
 
 
 func _on_timer_timeout() -> void:
+	var sun = load("res://bullet/sun/sun.tscn").instantiate()
+	sun.position = Vector2(1920, 1080)/2
+	game.get_node("UILayer/SunContainer").add_child(sun)
 	collect_sun(50)

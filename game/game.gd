@@ -14,6 +14,8 @@ extends Node2D
 @onready var sun = $Managers/Sun
 @onready var time = $Managers/Time
 
+@onready var main_game_ui = $UILayer/MainGameUI
+
 var in_dit_map_cooldown = false
 var is_creating_char = false
 
