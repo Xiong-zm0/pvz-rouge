@@ -3,17 +3,19 @@
 [ext_resource type="Script" uid="uid://bi7bc7sevf3st" path="res://game/game.gd" id="1_dxrkv"]
 [ext_resource type="PackedScene" uid="uid://qa8enfe3cpgx" path="res://character/dave/dave.tscn" id="1_l1rk1"]
 [ext_resource type="PackedScene" uid="uid://dv2g2gus3do0d" path="res://game/map/hourse.tscn" id="1_vasa2"]
+[ext_resource type="Script" uid="uid://kgnmlnv2xpjf" path="res://game/sky_sun_world_container.gd" id="5_ee6o4"]
+[ext_resource type="Script" uid="uid://ddrc16x5m7agq" path="res://game/plant_sun_world_container.gd" id="6_4cobl"]
 [ext_resource type="PackedScene" uid="uid://daajvb78b2wif" path="res://game/sky/sky.tscn" id="6_dakft"]
 [ext_resource type="Script" uid="uid://qb1ka10eex5q" path="res://game/sun_ui_container.gd" id="7_hb504"]
-[ext_resource type="Script" uid="uid://bnev5qpie8e37" path="res://game/tide.gd" id="7_l8g03"]
+[ext_resource type="Script" uid="uid://bnev5qpie8e37" path="res://game/mananger_script/tide.gd" id="7_l8g03"]
 [ext_resource type="PackedScene" uid="uid://dny3pxgcs3vpp" path="res://game/ui/main_game_ui.tscn" id="7_u5opy"]
 [ext_resource type="PackedScene" uid="uid://cehqlxkxwki1a" path="res://game/ui/mouse_tip.tscn" id="7_y36n6"]
-[ext_resource type="Script" uid="uid://p757bs54khh8" path="res://game/way.gd" id="8_l8g03"]
-[ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/boundary.gd" id="9_3vho3"]
-[ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/static_entity.gd" id="9_j8tme"]
-[ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/map.gd" id="11_3vho3"]
-[ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/sun.gd" id="12_qf6n1"]
-[ext_resource type="Script" uid="uid://cg5exclq0uhg" path="res://game/time.gd" id="13_vsp63"]
+[ext_resource type="Script" uid="uid://p757bs54khh8" path="res://game/mananger_script/way.gd" id="8_l8g03"]
+[ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/mananger_script/boundary.gd" id="9_3vho3"]
+[ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/mananger_script/static_entity.gd" id="9_j8tme"]
+[ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/mananger_script/map.gd" id="11_3vho3"]
+[ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/mananger_script/sun.gd" id="12_qf6n1"]
+[ext_resource type="Script" uid="uid://cg5exclq0uhg" path="res://game/mananger_script/time.gd" id="13_vsp63"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1igj1"]
 normal = Vector2(1, 0)
@@ -61,6 +63,13 @@ position = Vector2(-3427, 1403)
 position = Vector2(3615, 1310)
 
 [node name="SunContainer" type="Node2D" parent="WorldLayer" unique_id=170487690]
+z_index = 1
+
+[node name="SkySun" type="Node2D" parent="WorldLayer/SunContainer" unique_id=1042169894]
+script = ExtResource("5_ee6o4")
+
+[node name="PlantSun" type="Node2D" parent="WorldLayer/SunContainer" unique_id=796063601]
+script = ExtResource("6_4cobl")
 
 [node name="EntitiesLayer" type="Node2D" parent="." unique_id=1533377552]
 
@@ -117,6 +126,8 @@ one_shot = true
 wait_time = 0.5
 one_shot = true
 
+[connection signal="child_entered_tree" from="WorldLayer/SunContainer/SkySun" to="WorldLayer/SunContainer/SkySun" method="_on_child_entered_tree"]
+[connection signal="child_entered_tree" from="WorldLayer/SunContainer/PlantSun" to="WorldLayer/SunContainer/PlantSun" method="_on_child_entered_tree"]
 [connection signal="deploy" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_predeploy_char"]
