@@ -1,5 +1,8 @@
 extends Node2D
 
 
-func _process(delta: float) -> void:
+@export var sun_value: float = 25.0
+
+
+func _ready() -> void:
 	$AnimationPlayer.play("shine")

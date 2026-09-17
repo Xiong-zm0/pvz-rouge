@@ -28,16 +28,6 @@ texture = ExtResource("1_sfjf6")
 [node name="Char" type="Control" parent="." unique_id=1474314546]
 layout_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="Char" unique_id=2142364146]
-texture_filter = 1
-layout_mode = 0
-offset_left = 10.0
-offset_top = 5.0
-offset_right = 91.0
-offset_bottom = 90.0
-texture = ExtResource("2_fagvw")
-stretch_mode = 4
-
 [node name="TextureRect3" type="TextureRect" parent="Char" unique_id=2078577919]
 texture_filter = 1
 layout_mode = 0
@@ -47,6 +37,16 @@ offset_right = 95.0
 offset_bottom = 119.0
 texture = ExtResource("3_vy2wr")
 stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Char" unique_id=2142364146]
+texture_filter = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 91.0
+offset_bottom = 90.0
+texture = ExtResource("2_fagvw")
+stretch_mode = 4
 
 [node name="Cost" type="Control" parent="." unique_id=2089381941]
 layout_mode = 2

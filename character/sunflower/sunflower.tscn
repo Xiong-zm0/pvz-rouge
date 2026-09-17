@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://siaelioyi8qn"]
+
+[ext_resource type="Script" uid="uid://d1n286fxkkkok" path="res://character/sunflower/sunflower.gd" id="1_p8kvk"]
+[ext_resource type="PackedScene" uid="uid://da6pg4ul0lc4m" path="res://bullet/green_pea/green_pea.tscn" id="2_hed4n"]
+[ext_resource type="Texture2D" uid="uid://ckqyc8wqekbn0" path="res://assets/green_stem.png" id="3_lc7lg"]
+[ext_resource type="Texture2D" uid="uid://d08hi2hgiksve" path="res://assets/sun_flower.png" id="4_6umpf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jbm1e"]
+size = Vector2(14.047619, 16.904762)
+
+[node name="Sunflower" type="StaticBody2D" unique_id=2115598978 groups=["plant"]]
+scale = Vector2(4, 4)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_p8kvk")
+health = 10.0
+sun_value = 50.0
+metadata/bullet = ExtResource("2_hed4n")
+
+[node name="Stem" type="Sprite2D" parent="." unique_id=595286742]
+texture_filter = 1
+position = Vector2(0, -4)
+texture = ExtResource("3_lc7lg")
+
+[node name="Head" type="Sprite2D" parent="." unique_id=2140810859]
+texture_filter = 1
+position = Vector2(0, -13)
+texture = ExtResource("4_6umpf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822126666]
+position = Vector2(-1.4210858e-14, -8.452383)
+scale = Vector2(1.0000002, 1.0000002)
+shape = SubResource("RectangleShape2D_jbm1e")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1905039517]
+position = Vector2(0.5, -14)
+
+[node name="Timer" type="Timer" parent="." unique_id=1573785603]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

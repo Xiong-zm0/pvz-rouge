@@ -31,8 +31,8 @@ func _on_child_entered_tree(node: Node2D) -> void:
 		.tween_property(node, "modulate", Color(1,1,1,1), 0.2)
 	tween.finished.connect(func():
 		node.position = Vector2(x, y) \
-			- game.dave.get_node("Camera2D").global_position \
+			- game.dave.get_node("Camera2D").get_screen_center_position() \
 			+ get_viewport_rect().size / 2
 		node.reparent(sun_ui_container)	
-		game.sun.collect_sun(25)
+		game.sun.collect_sun(node.sun_value)
 	)

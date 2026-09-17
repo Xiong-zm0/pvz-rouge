@@ -80,6 +80,7 @@ script = ExtResource("6_4cobl")
 [node name="Zombies" type="Node2D" parent="EntitiesLayer" unique_id=651033751]
 
 [node name="Dave" parent="EntitiesLayer" unique_id=5286157 instance=ExtResource("1_l1rk1")]
+z_index = 2
 
 [node name="Camera2D" type="Camera2D" parent="EntitiesLayer/Dave" unique_id=726192746]
 process_callback = 0

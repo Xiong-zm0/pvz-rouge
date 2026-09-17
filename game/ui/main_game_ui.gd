@@ -25,6 +25,7 @@ func _ready() -> void:
 	set_cards_list([
 		preload("res://character/pea_shooter/pea_shooter_card.tscn"),
 		preload("res://character/flower_pot/flower_pot_card.tscn"),
+		preload("res://character/sunflower/sunflower_card.tscn")
 	])
 	get_viewport().size_changed.connect(_on_window_resized)
 	if not DisplayServer.is_touchscreen_available():
