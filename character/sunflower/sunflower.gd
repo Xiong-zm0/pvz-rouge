@@ -5,7 +5,7 @@ extends StaticBody2D
 @export var health: float
 @export var sun_value: float = 100
 
-@onready var muzzle: Marker2D = $Muzzle
+@onready var muzzle: Marker2D = $Head/Muzzle
 
 
 var sun_scene = preload("res://bullet/sun/sun.tscn")
@@ -27,7 +27,7 @@ func _physics_process(_delta: float) -> void:
 
 func shoot():
 	var sun = sun_scene.instantiate()
-	sun.global_position = $Muzzle.global_position
+	sun.global_position = muzzle.global_position
 	sun_container.add_child(sun)
 
 

@@ -27,13 +27,13 @@ texture_filter = 1
 position = Vector2(0, -13)
 texture = ExtResource("4_6umpf")
 
+[node name="Muzzle" type="Marker2D" parent="Head" unique_id=1905039517]
+position = Vector2(0.5, -1)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822126666]
 position = Vector2(-1.4210858e-14, -8.452383)
 scale = Vector2(1.0000002, 1.0000002)
 shape = SubResource("RectangleShape2D_jbm1e")
-
-[node name="Muzzle" type="Marker2D" parent="." unique_id=1905039517]
-position = Vector2(0.5, -14)
 
 [node name="Timer" type="Timer" parent="." unique_id=1573785603]
 
