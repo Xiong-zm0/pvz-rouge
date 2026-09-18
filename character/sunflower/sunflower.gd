@@ -15,6 +15,7 @@ var flash_tween
 
 
 func _ready() -> void:
+	$AnimationPlayer.play("Idle")
 	sun_container = get_parent().get_parent().get_parent().get_node("WorldLayer/SunContainer/PlantSun")
 
 

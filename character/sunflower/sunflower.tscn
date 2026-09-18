@@ -8,6 +8,86 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jbm1e"]
 size = Vector2(14.047619, 16.904762)
 
+[sub_resource type="Animation" id="Animation_p8kvk"]
+resource_name = "Idle"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stem:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, -0.26416382, -0.36982933, 0.5, 0.7, 0, -0.5, -0.7, 0, 0),
+"times": PackedFloat32Array(0, 1.2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(0, -0.08694595, -0.86945945, 0.4, 4, 0, -0.4, -4, 0, 0),
+"times": PackedFloat32Array(0, 1.2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 0, 2),
+"points": PackedFloat32Array(-13, -0.24296252, -1.4577751, 0.2, 1.2, -13, -0.2, 1.2, 0.2, 1.2, -13, -0.2, 1.2, 0, 0),
+"times": PackedFloat32Array(0, 0.6, 1.2)
+}
+
+[sub_resource type="Animation" id="Animation_hed4n"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stem:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(-13, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lc7lg"]
+_data = {
+&"Idle": SubResource("Animation_p8kvk"),
+&"RESET": SubResource("Animation_hed4n")
+}
+
 [node name="Sunflower" type="StaticBody2D" unique_id=2115598978 groups=["plant"]]
 scale = Vector2(4, 4)
 collision_layer = 2
@@ -35,6 +115,10 @@ position = Vector2(-1.4210858e-14, -8.452383)
 scale = Vector2(1.0000002, 1.0000002)
 shape = SubResource("RectangleShape2D_jbm1e")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=599719085]
+libraries/ = SubResource("AnimationLibrary_lc7lg")
+
 [node name="Timer" type="Timer" parent="." unique_id=1573785603]
+wait_time = 9.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
