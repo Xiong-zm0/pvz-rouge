@@ -31,7 +31,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(2, 2),
-"points": PackedFloat32Array(0, -0.08694595, -0.86945945, 0.4, 4, 0, -0.4, -4, 0, 0),
+"points": PackedFloat32Array(0, -0.058124043, -0.8718606, 0.4, 6, 0, -0.4, -6, 0, 0),
 "times": PackedFloat32Array(0, 1.2)
 }
 tracks/2/type = "bezier"

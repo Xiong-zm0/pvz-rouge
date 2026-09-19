@@ -8,6 +8,111 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jbm1e"]
 size = Vector2(14.047619, 16.904762)
 
+[sub_resource type="Animation" id="Animation_5v3nc"]
+resource_name = "Idle"
+length = 1.2
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stem:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.2, -0.26416382, -0.36982933, 0.2, 0, -0.2, -0.2, 0, 0.2, 0, 0.2, -0.2, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6, 1.2)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.6, -0.087, 0, 0.2, 0, -1.6, -0.2, 0, 0.2, 0, 1.6, -0.2, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.6, 1.2)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-11.8, -0.24296252, -1.4577751, 0.2, -1.3, -11.8, -0.2, -1.3, 0.2, -1.3, -11.8, -0.2, -1.3, 0, 0),
+"times": PackedFloat32Array(0, 0.6, 1.2)
+}
+
+[sub_resource type="Animation" id="Animation_db1xn"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Head:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_o4dr3"]
+resource_name = "Shoot"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Stem:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0.2, -0.26416382, -0.36982933, 0, 0, -0.2, -0.2, 0, 0.1, 0, 0.2, -0.5, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(1.6, -0.087, 0, 0, 0, -1.6, -0.2, 0, 0.2, 0, 1.6, -0.2, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Head:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-11.8, -0.24296252, -1.4577751, 0, 0, -11.8, 0, 0, 0.2, -1.3, -11.8, -0.2, -1.3, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Head:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 2),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, -0.8, -0.2, 0, 0.11666667, 0, 0.03, -0.16666669, 0.0018660482, 0.05, 0, 0, -0.16666669, 0.003913434, 0, 0),
+"times": PackedFloat32Array(0, 0.2, 0.6, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_o4dr3"]
+_data = {
+&"Idle": SubResource("Animation_5v3nc"),
+&"RESET": SubResource("Animation_db1xn"),
+&"Shoot": SubResource("Animation_o4dr3")
+}
+
 [node name="PeaShooter" type="StaticBody2D" unique_id=2115598978 groups=["plant"]]
 scale = Vector2(4, 4)
 collision_layer = 2
@@ -19,12 +124,16 @@ metadata/bullet = ExtResource("2_r2ydl")
 [node name="Stem" type="Sprite2D" parent="." unique_id=595286742]
 texture_filter = 1
 position = Vector2(0, -4)
+rotation = 0.2
 texture = ExtResource("1_jbm1e")
 
 [node name="Head" type="Sprite2D" parent="." unique_id=2140810859]
 texture_filter = 1
-position = Vector2(0, -13)
+position = Vector2(1.6, -11.8)
 texture = ExtResource("2_phwhd")
+
+[node name="Muzzle" type="Marker2D" parent="Head" unique_id=1905039517]
+position = Vector2(8.571429, -0.80952454)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=822126666]
 position = Vector2(-1.4210858e-14, -8.452383)
@@ -36,10 +145,11 @@ position = Vector2(0.47619054, -13.8095255)
 target_position = Vector2(500, 0)
 collision_mask = 4
 
-[node name="Muzzle" type="Marker2D" parent="." unique_id=1905039517]
-position = Vector2(8.571429, -13.809525)
-
 [node name="Timer" type="Timer" parent="." unique_id=1573785603]
 wait_time = 1.6
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=424576941]
+libraries/ = SubResource("AnimationLibrary_o4dr3")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

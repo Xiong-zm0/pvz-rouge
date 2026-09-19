@@ -12,21 +12,25 @@ var flash_tween
 
 
 func _ready() -> void:
+	$AnimationPlayer.play("Idle")
 	bullets_container = get_parent().get_parent().get_node("BulletsContainer")
 
 
-func _physics_process(_delta: float) -> void:
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if $RayCast2D.is_colliding() and out_cool_time:
 		shoot()
 		out_cool_time = false
 		$Timer.start()
+		$AnimationPlayer.play("Shoot")
+	else:
+		$AnimationPlayer.play("Idle")
 
 
 func shoot():
 	var bullet = bullet_scene.instantiate()
 	bullet.flip_h = sign(scale.x) == -1
 	bullets_container.add_child(bullet)
-	bullet.global_position = $Muzzle.global_position
+	bullet.global_position = $Head/Muzzle.global_position
 	bullet.global_rotation = global_rotation
 
 

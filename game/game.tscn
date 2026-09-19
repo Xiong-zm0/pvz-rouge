@@ -76,6 +76,7 @@ script = ExtResource("6_4cobl")
 [node name="Plants" type="Node2D" parent="EntitiesLayer" unique_id=940192337]
 
 [node name="BulletsContainer" type="Node2D" parent="EntitiesLayer" unique_id=898868171]
+z_index = 1
 
 [node name="Zombies" type="Node2D" parent="EntitiesLayer" unique_id=651033751]
 
