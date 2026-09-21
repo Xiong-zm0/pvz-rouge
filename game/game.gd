@@ -25,7 +25,7 @@ func _ready() -> void:
 	way.refresh_distance_map()
 	boundary.set_boundary()
 	static_entity.set_plant()
-	sun.set_sun(1000.0)
+	sun.set_sun(50.0)
 
 
 func _physics_process(_delta: float) -> void:
