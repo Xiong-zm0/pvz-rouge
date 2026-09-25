@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dny3pxgcs3vpp"]
 
-[ext_resource type="Script" uid="uid://5ovha6swm7mc" path="res://game/ui/main_game_ui.gd" id="1_34m38"]
+[ext_resource type="Script" uid="uid://5ovha6swm7mc" path="res://game/ui/main_game_ui/main_game_ui.gd" id="1_34m38"]
 [ext_resource type="Texture2D" uid="uid://2gbpn5o26mlb" path="res://assets/ui/sun_tip_board.png" id="2_s02qt"]
 [ext_resource type="Texture2D" uid="uid://d4c5jfaoxf5py" path="res://assets/ui/card_slot.png" id="3_spkk6"]
 [ext_resource type="PackedScene" uid="uid://cpytreqyd6o0w" path="res://game/ui/card_slot.tscn" id="4_d3ndr"]

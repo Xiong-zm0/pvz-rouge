@@ -113,7 +113,7 @@ func set_tide():
 				print(zombie)
 				break
 	
-	game.get_node("Managers/SpawnTimer").start(tide.max_time)
+	$Timer.start(tide.max_time)
 
 
 func _on_spawn_timer_timeout() -> void:
