@@ -105,8 +105,8 @@ func set_tide():
 		for type in tide.available_zombie:
 			r -= type.weight
 			if r < 0:
-				token -= Gloable.char_data[type.zombie]["token"]
-				var zombie = load(Gloable.char_data[type.zombie]["char_path"])
+				token -= Gloable.zombie_data[type.zombie]["token"]
+				var zombie = load(Gloable.zombie_data[type.zombie]["char_path"])
 				zombie = zombie.instantiate()
 				zombie.position = game.get_node("WorldLayer/SpawnPoint/Land2").position
 				game.get_node("EntitiesLayer/Zombies").add_child(zombie)

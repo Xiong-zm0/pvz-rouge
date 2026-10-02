@@ -9,7 +9,7 @@ extends Node2D
 @onready var tide = $Managers/Tide
 @onready var way = $Managers/Way
 @onready var boundary = $Managers/Boundary
-@onready var static_entity = $Managers/StaticEntity
+@onready var deploy = $Managers/Deploy
 @onready var map = $Managers/Map
 @onready var sun = $Managers/Sun
 @onready var time = $Managers/Time
@@ -24,7 +24,7 @@ func _ready() -> void:
 	map.set_map()
 	way.refresh_distance_map()
 	boundary.set_boundary()
-	static_entity.set_plant()
+	deploy.set_plant()
 	sun.set_sun(50.0)
 
 

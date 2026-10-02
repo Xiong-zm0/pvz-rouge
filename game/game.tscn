@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cehqlxkxwki1a" path="res://game/ui/mouse_tip.tscn" id="7_y36n6"]
 [ext_resource type="Script" uid="uid://p757bs54khh8" path="res://game/mananger_script/way.gd" id="8_l8g03"]
 [ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/mananger_script/boundary.gd" id="9_3vho3"]
-[ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/mananger_script/static_entity.gd" id="9_j8tme"]
+[ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/mananger_script/deploy.gd" id="9_j8tme"]
 [ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/mananger_script/map.gd" id="11_3vho3"]
 [ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/mananger_script/sun.gd" id="12_qf6n1"]
 [ext_resource type="Script" uid="uid://cg5exclq0uhg" path="res://game/mananger_script/time.gd" id="13_vsp63"]
@@ -109,7 +109,7 @@ script = ExtResource("8_l8g03")
 [node name="Boundary" type="Node" parent="Managers" unique_id=77449105]
 script = ExtResource("9_3vho3")
 
-[node name="StaticEntity" type="Node" parent="Managers" unique_id=248888445]
+[node name="Deploy" type="Node" parent="Managers" unique_id=248888445]
 script = ExtResource("9_j8tme")
 
 [node name="Map" type="Node" parent="Managers" unique_id=1414353563]
@@ -130,9 +130,9 @@ one_shot = true
 
 [connection signal="child_entered_tree" from="WorldLayer/SunContainer/SkySun" to="WorldLayer/SunContainer/SkySun" method="_on_child_entered_tree"]
 [connection signal="child_entered_tree" from="WorldLayer/SunContainer/PlantSun" to="WorldLayer/SunContainer/PlantSun" method="_on_child_entered_tree"]
-[connection signal="deploy" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_deploy"]
+[connection signal="deploy" from="UILayer/MainGameUI" to="Managers/Deploy" method="_on_main_game_ui_deploy"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
-[connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/StaticEntity" method="_on_main_game_ui_predeploy_char"]
+[connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/Deploy" method="_on_main_game_ui_predeploy_char"]
 [connection signal="child_entered_tree" from="UILayer/SunContainer" to="UILayer/SunContainer" method="_on_child_entered_tree"]
 [connection signal="timeout" from="Managers/Tide/Timer" to="Managers/Tide" method="_on_spawn_timer_timeout"]
 [connection signal="sun_amount_changed" from="Managers/Sun" to="UILayer/MainGameUI" method="_on_sun_sun_amount_changed"]
