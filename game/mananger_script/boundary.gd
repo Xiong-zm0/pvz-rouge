@@ -4,7 +4,7 @@ extends Node
 @onready var game = get_parent().get_parent()
 
 
-func set_boundary() -> void:
+func init_boundary_manager() -> void:
 	_set_boundaries_wall()
 	_set_camera_limit()
 

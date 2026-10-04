@@ -23,9 +23,9 @@ var is_creating_char = false
 func _ready() -> void:
 	map.set_map()
 	way.refresh_distance_map()
-	boundary.set_boundary()
-	deploy.set_plant()
-	sun.set_sun(50.0)
+	boundary.init_boundary_manager()
+	deploy.init_plant_manager()
+	sun.init_sun_manager(50.0)
 
 
 func _physics_process(_delta: float) -> void:

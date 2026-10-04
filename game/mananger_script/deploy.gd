@@ -7,13 +7,9 @@ extends Node
 var entity_used_rect: Array[Array]
 var is_deploying: bool = false
 var card_resource: Resource
-var cards: Array = [
-	Gloable.PlantType.SUNFLOWER,
-	Gloable.PlantType.FLOWER_POT,
-	Gloable.PlantType.PEASHOOTER,
-]
+var invoked_cards: Array = []
 
-func set_plant():
+func init_plant_manager():
 	entity_used_rect = []
 	for i in range(game.map.map_used_rect.size.y):
 		var t = []
@@ -24,6 +20,22 @@ func set_plant():
 				"root": null,
 			})
 		entity_used_rect.push_back(t)
+	
+	verify_invoked_cards([
+		Gloable.PlantType.SUNFLOWER,
+		Gloable.PlantType.FLOWER_POT,
+		Gloable.PlantType.PEASHOOTER,
+	])
+
+
+func verify_invoked_cards(cards: Array[Gloable.PlantType]):
+	invoked_cards = []
+	for c in cards:
+		invoked_cards.push_back({
+			"card": c,
+			"elapsed_cooldown": 0.0,
+		})
+	print(invoked_cards)
 
 
 func _on_main_game_ui_deploy(destination: Vector2) -> bool:

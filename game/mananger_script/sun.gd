@@ -19,7 +19,7 @@ func updata_sky_sun() -> bool:
 		return false
 
 
-func set_sun(amount: float):
+func init_sun_manager(amount: float):
 	sun_amount = amount
 	updata_sky_sun()
 	sun_amount_changed.emit(sun_amount)
