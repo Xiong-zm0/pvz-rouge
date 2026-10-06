@@ -8,7 +8,7 @@ extends StaticBody2D
 var flash_tween
 
 
-func take_damage(value: float, type: Gloable.DamageType) -> void:
+func take_damage(value: float, type: Global.DamageType) -> void:
 	health -= 1
 	start_white_flash()
 	

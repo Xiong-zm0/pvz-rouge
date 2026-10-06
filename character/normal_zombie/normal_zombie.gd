@@ -169,14 +169,14 @@ func find_way() -> Vector2:
 		
 	return resoult
 
-func take_damage(value: float, type: Gloable.DamageType) -> void:
+func take_damage(value: float, type: Global.DamageType) -> void:
 	health -= value
 	start_white_flash()
 	
 	if health <= 0:
 		match type:
-			Gloable.DamageType.PHYSICAL: hit_die()
-			Gloable.DamageType.BURN: burn_die()
+			Global.DamageType.PHYSICAL: hit_die()
+			Global.DamageType.BURN: burn_die()
 
 
 func start_white_flash():
@@ -228,7 +228,7 @@ func _on_attack_gap_timeout() -> void:
 
 func _on_attack_pre_timeout() -> void:
 	if target_damage_obj != null:
-		target_damage_obj.take_damage(1, Gloable.DamageType.PHYSICAL)
+		target_damage_obj.take_damage(1, Global.DamageType.PHYSICAL)
 
 
 func _on_timer_timeout() -> void:

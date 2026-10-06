@@ -23,9 +23,9 @@ func _ready() -> void:
 	_limit_operation_area(1920)
 	_on_window_resized()
 	set_cards_list([
-		preload("res://character/pea_shooter/pea_shooter_card.tscn"),
-		preload("res://character/flower_pot/flower_pot_card.tscn"),
-		preload("res://character/sunflower/sunflower_card.tscn")
+		Global.PlantType.SUNFLOWER,
+		Global.PlantType.PEASHOOTER,
+		Global.PlantType.FLOWER_POT,
 	])
 	get_viewport().size_changed.connect(_on_window_resized)
 	if not DisplayServer.is_touchscreen_available():
@@ -33,7 +33,7 @@ func _ready() -> void:
 		virtual_joystick.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
-func set_cards_list(cards: Array[Resource]):
+func set_cards_list(cards: Array[int]):
 	for child in slot_container.get_children():
 		child.queue_free()
 	
@@ -42,9 +42,11 @@ func set_cards_list(cards: Array[Resource]):
 
 	for i in range(card_count):
 		var slot = slot_scene.instantiate()
-		slot.card_path = effective_cards[i]
+		var card_type = effective_cards[i]
+		var card_path = Global.plant_data[card_type]["card_path"]
+		slot.card_path = load(card_path)
 		slot_container.add_child(slot)
-		slot.button.toggled.connect(_on_slot_toggled.bind(effective_cards[i]))
+		slot.button.toggled.connect(_on_slot_toggled.bind(slot.card_path))
 		slot.button.button_group = slot_button_group
 		slot.button.disabled = false
 	

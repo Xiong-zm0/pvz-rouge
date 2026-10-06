@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func take_damage(value: float, _type: Gloable.DamageType) -> void:
+func take_damage(value: float, _type: Global.DamageType) -> void:
 	health -= value
 	rotate(0.25 * 2 * PI)
 	if health <= 0:

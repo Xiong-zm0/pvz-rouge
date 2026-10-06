@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-Gloable="*uid://cody3gjit2lee"
+Global="*uid://cody3gjit2lee"
 
 [display]
 

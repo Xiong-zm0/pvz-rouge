@@ -32,7 +32,7 @@ func shoot():
 	sun_container.add_child(sun)
 
 
-func take_damage(value: float, type: Gloable.DamageType) -> void:
+func take_damage(value: float, type: Global.DamageType) -> void:
 	health -= 1
 	start_white_flash()
 	

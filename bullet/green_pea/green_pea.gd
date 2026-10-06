@@ -23,7 +23,7 @@ func _on_body_entered(body: Node2D) -> void:
 	
 	if body.is_in_group("zombie"):
 		if body.has_method("take_damage"):
-			body.take_damage(1, Gloable.DamageType.PHYSICAL)
+			body.take_damage(1, Global.DamageType.PHYSICAL)
 		if body.has_method("take_crush"):
 			if flip_h:
 				body.take_crush(Vector2(-crush_x, 0))

@@ -9,6 +9,12 @@ var is_deploying: bool = false
 var card_resource: Resource
 var invoked_cards: Array = []
 
+
+func _physics_process(delta: float) -> void:
+	for c in invoked_cards:
+		c["elapsed_cooldown"] += delta
+
+
 func init_plant_manager():
 	entity_used_rect = []
 	for i in range(game.map.map_used_rect.size.y):
@@ -22,13 +28,13 @@ func init_plant_manager():
 		entity_used_rect.push_back(t)
 	
 	verify_invoked_cards([
-		Gloable.PlantType.SUNFLOWER,
-		Gloable.PlantType.FLOWER_POT,
-		Gloable.PlantType.PEASHOOTER,
+		Global.PlantType.SUNFLOWER,
+		Global.PlantType.FLOWER_POT,
+		Global.PlantType.PEASHOOTER,
 	])
 
 
-func verify_invoked_cards(cards: Array[Gloable.PlantType]):
+func verify_invoked_cards(cards: Array[Global.PlantType]):
 	invoked_cards = []
 	for c in cards:
 		invoked_cards.push_back({
