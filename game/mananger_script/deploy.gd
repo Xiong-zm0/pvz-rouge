@@ -13,6 +13,7 @@ var invoked_cards: Array = []
 func _physics_process(delta: float) -> void:
 	for c in invoked_cards:
 		c["elapsed_cooldown"] += delta
+	game.main_game_ui.refresh_cards_cooldown(invoked_cards)
 
 
 func init_plant_manager():

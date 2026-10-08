@@ -56,6 +56,15 @@ func set_cards_list(cards: Array[int]):
 		slot.button.button_group = slot_button_group
 
 
+func refresh_cards_cooldown(cards_data):
+	var slots = slot_container.get_children()
+	for index in range(len(cards_data)):
+		var elapsed_cooldown = cards_data[index]["elapsed_cooldown"]
+		var cooldown = Global.plant_data[cards_data[index]["card"]]["cooldown"]
+		var rate: float = elapsed_cooldown / cooldown
+		slots[index].refresh_cooldown(rate)
+
+
 func _on_slot_toggled(toggled: bool, card_resource: Resource) -> void:
 	is_deploying = toggled
 	predeploy_char.emit(toggled, card_resource)
