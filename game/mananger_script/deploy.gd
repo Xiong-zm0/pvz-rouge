@@ -45,6 +45,19 @@ func verify_invoked_cards(cards: Array[Global.PlantType]):
 	print(invoked_cards)
 
 
+func is_predeployable(card_type) -> bool:
+	print(card_type, invoked_cards)
+	for c in invoked_cards:
+		if c["card"] == card_type:
+			var target_cooldown = Global.plant_data[card_type]["cooldown"]
+			var target_sun_value = Global.plant_data[card_type]["sun_value"]
+			var elapsed_cooldown = c["elapsed_cooldown"]
+			var total_sun = game.sun.sun_amount
+			print(target_cooldown, elapsed_cooldown, target_sun_value, total_sun)
+			return target_cooldown <= elapsed_cooldown and target_sun_value <= total_sun
+	return false
+
+
 func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	if not is_deploying:
 		return false
@@ -60,6 +73,8 @@ func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	game.get_node("EntitiesLayer/Plants").add_child(entity)
 	if destination.x < 0:
 		entity.scale.x *= -1
+		
+	game.main_game_ui.cancel_deploying()
 	return true
 
 

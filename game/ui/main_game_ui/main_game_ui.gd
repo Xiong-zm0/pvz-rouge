@@ -8,6 +8,8 @@ signal deploy(destination: Vector2)
 @export var slot_scene: PackedScene
 @export var capacity: int = 6
 
+@onready var game = get_parent().get_parent()
+
 @onready var slot_container: HBoxContainer = %SlotContainer
 @onready var jump_button: TouchScreenButton = $FullScreanArea/JumpButton
 @onready var plant_button: TouchScreenButton = $FullScreanArea/PlantButton
@@ -17,6 +19,8 @@ signal deploy(destination: Vector2)
 var slot_button_group = ButtonGroup.new()
 var is_deploying = false
 
+var slots = []
+
 
 func _ready() -> void:
 	slot_button_group.allow_unpress = true
@@ -24,8 +28,8 @@ func _ready() -> void:
 	_on_window_resized()
 	set_cards_list([
 		Global.PlantType.SUNFLOWER,
-		Global.PlantType.PEASHOOTER,
 		Global.PlantType.FLOWER_POT,
+		Global.PlantType.PEASHOOTER,
 	])
 	get_viewport().size_changed.connect(_on_window_resized)
 	if not DisplayServer.is_touchscreen_available():
@@ -39,14 +43,18 @@ func set_cards_list(cards: Array[int]):
 	
 	var card_count = min(cards.size(), capacity)
 	var effective_cards = cards.slice(0, card_count)
-
+	slots = []
+	
 	for i in range(card_count):
 		var slot = slot_scene.instantiate()
 		var card_type = effective_cards[i]
 		var card_path = Global.plant_data[card_type]["card_path"]
 		slot.card_path = load(card_path)
 		slot_container.add_child(slot)
-		slot.button.toggled.connect(_on_slot_toggled.bind(slot.card_path))
+		slots.push_back(slot)
+		slot.button.toggled.connect(func(toggled):
+			_on_slot_toggled(toggled, card_type, slot.button, slot.card_path)
+		)
 		slot.button.button_group = slot_button_group
 		slot.button.disabled = false
 	
@@ -54,6 +62,12 @@ func set_cards_list(cards: Array[int]):
 		var slot = slot_scene.instantiate()
 		slot_container.add_child(slot)
 		slot.button.button_group = slot_button_group
+
+
+func cancel_deploying():
+	for slot in slots:
+		slot.button.button_pressed = false
+		predeploy_char.emit(false, null)
 
 
 func refresh_cards_cooldown(cards_data):
@@ -65,9 +79,15 @@ func refresh_cards_cooldown(cards_data):
 		slots[index].refresh_cooldown(rate)
 
 
-func _on_slot_toggled(toggled: bool, card_resource: Resource) -> void:
-	is_deploying = toggled
-	predeploy_char.emit(toggled, card_resource)
+func _on_slot_toggled(
+	toggled: bool,
+	card_type: Global.PlantType,
+	slot_button: Button,
+	card_resource: Resource
+) -> void:
+	if game.deploy.is_predeployable(card_type):
+		is_deploying = toggled
+		predeploy_char.emit(toggled, card_resource)
 
 
 func _on_window_resized() -> void:
@@ -91,7 +111,7 @@ func _on_deploy_button_gui_input(event: InputEvent) -> void:
 
 
 func _on_plant_button_pressed() -> void:
-	deploy.emit(Vector2(-1, 0))
+	deploy.emit(Vector2(1, 0))
 
 
 func _on_sun_sun_amount_changed(sun_amount: float) -> void:
