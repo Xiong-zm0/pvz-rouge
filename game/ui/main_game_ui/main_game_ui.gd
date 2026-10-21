@@ -1,7 +1,7 @@
 extends Control
 
 
-signal predeploy_char(is_start: bool, card_resource: Resource)
+signal predeploy_char(is_start: bool, card_type: Global.PlantType, card_resource: Resource)
 signal deploy(destination: Vector2)
 
 
@@ -67,7 +67,7 @@ func set_cards_list(cards: Array[int]):
 func cancel_deploying():
 	for slot in slots:
 		slot.button.button_pressed = false
-		predeploy_char.emit(false, null)
+	predeploy_char.emit(false, 0, null)
 
 
 func refresh_cards_cooldown(cards_data):
@@ -76,8 +76,12 @@ func refresh_cards_cooldown(cards_data):
 		var elapsed_cooldown = cards_data[index]["elapsed_cooldown"]
 		var cooldown = Global.plant_data[cards_data[index]["card"]]["cooldown"]
 		var rate: float = elapsed_cooldown / cooldown
-		slots[index].refresh_cooldown(rate)
-
+		if rate < 1:
+			slots[index].refresh_cooldown(rate, false)
+		elif game.deploy.is_predeployable(cards_data[index]["card"]):
+			slots[index].refresh_cooldown(rate, true)
+		else:
+			slots[index].refresh_cooldown(rate, false)
 
 func _on_slot_toggled(
 	toggled: bool,
@@ -87,7 +91,9 @@ func _on_slot_toggled(
 ) -> void:
 	if game.deploy.is_predeployable(card_type):
 		is_deploying = toggled
-		predeploy_char.emit(toggled, card_resource)
+		predeploy_char.emit(toggled, card_type, card_resource)
+	else:
+		slot_button.set_pressed_no_signal(false)
 
 
 func _on_window_resized() -> void:

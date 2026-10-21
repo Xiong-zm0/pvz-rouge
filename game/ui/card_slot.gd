@@ -7,10 +7,10 @@ var card: Control
 var plantable: bool = false
 
 
-func refresh_cooldown(rate: float):
+func refresh_cooldown(rate: float, sun_enough: bool):
 	plantable = rate >= 1
 	%CooldownTip.position.y = -rate * %CooldownTip.size.y
-	if plantable:
+	if plantable and sun_enough:
 		%UnplantableTip.visible = false
 	else:
 		%UnplantableTip.visible = true
