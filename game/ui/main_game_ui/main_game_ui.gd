@@ -70,18 +70,18 @@ func cancel_deploying():
 	predeploy_char.emit(false, 0, null)
 
 
-func refresh_cards_cooldown(cards_data):
+func refresh_cards_status_tip(cards_data):
 	var slots = slot_container.get_children()
 	for index in range(len(cards_data)):
 		var elapsed_cooldown = cards_data[index]["elapsed_cooldown"]
 		var cooldown = Global.plant_data[cards_data[index]["card"]]["cooldown"]
 		var rate: float = elapsed_cooldown / cooldown
 		if rate < 1:
-			slots[index].refresh_cooldown(rate, false)
+			slots[index].refresh_status_tip(rate, false)
 		elif game.deploy.is_predeployable(cards_data[index]["card"]):
-			slots[index].refresh_cooldown(rate, true)
+			slots[index].refresh_status_tip(rate, true)
 		else:
-			slots[index].refresh_cooldown(rate, false)
+			slots[index].refresh_status_tip(rate, false)
 
 func _on_slot_toggled(
 	toggled: bool,
