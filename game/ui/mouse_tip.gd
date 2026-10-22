@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 		position = point_position * 16 + Vector2i(8, 8)
 
 
-func _on_main_game_ui_predeploy_char(is_start: bool, _card_type: Global.PlantType, _card_resource: Resource) -> void:
+func _on_main_game_ui_predeploy_char(is_start: bool, _card_type: Global.PlantType) -> void:
 	is_deploying = is_start
 	if is_deploying:
 		visible = true

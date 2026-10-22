@@ -1,11 +1,8 @@
 extends Node
 
 
-@export var char: PackedScene
-@export var char_size: Vector2
-@export var cost: float
-@export var cooldown: float
+@export var card_type: Global.PlantType
 
 
 func _ready() -> void:
-	$Cost/Label.text = str(int(cost))
+	$Cost/Label.text = str(int(Global.plant_data[card_type]["sun_value"]))

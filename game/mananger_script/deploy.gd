@@ -7,7 +7,6 @@ extends Node
 var entity_used_rect: Array[Array]
 var is_deploying: bool = false
 var deploying_card_type: Global.PlantType
-var card_resource: Resource
 var invoked_cards: Array = []
 
 
@@ -59,7 +58,8 @@ func is_predeployable(card_type) -> bool:
 func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	if not is_deploying:
 		return false
-	var entity = card_resource.instantiate().char.instantiate()
+	var char_path: String = Global.plant_data[deploying_card_type]["char_path"]
+	var entity = load(char_path).instantiate()
 	var point_position = %MouseTip.point_position - game.map.map_used_rect.position
 	if not entity.check_position_validity(point_position, entity_used_rect, game):
 		return false
@@ -81,13 +81,8 @@ func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	game.main_game_ui.refresh_cards_status_tip(invoked_cards)
 	return true
 
-######
-###### Todo:
-###### 将其卡牌信息传递偏好改为 PlantType
-######
 
-func _on_main_game_ui_predeploy_char(is_start: bool, card_type: Global.PlantType, card_resource: Resource) -> void:
+func _on_main_game_ui_predeploy_char(is_start: bool, card_type: Global.PlantType) -> void:
 	self.is_deploying = is_start
 	if is_start:
-		self.deploying_card_type = card_type
-		self.card_resource = card_resource
+		deploying_card_type = card_type

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cu6wx04wkfs1v"]
 
 [ext_resource type="Script" uid="uid://cp3r3u2qxmn8d" path="res://character/cards.gd" id="1_bsw4j"]
-[ext_resource type="PackedScene" uid="uid://siaelioyi8qn" path="res://character/sunflower/sunflower.tscn" id="2_qvxdg"]
 [ext_resource type="Texture2D" uid="uid://djyiyvrtaafxv" path="res://assets/ui/card_plant.png" id="3_8ukyg"]
 [ext_resource type="Texture2D" uid="uid://ckqyc8wqekbn0" path="res://assets/green_stem.png" id="4_7lao4"]
 [ext_resource type="Texture2D" uid="uid://d08hi2hgiksve" path="res://assets/sun_flower.png" id="5_mu15r"]
@@ -15,10 +14,6 @@ custom_minimum_size = Vector2(101.029, 136)
 offset_right = 101.029
 offset_bottom = 136.0
 script = ExtResource("1_bsw4j")
-char = ExtResource("2_qvxdg")
-char_size = Vector2(1, 1)
-cost = 50.0
-cooldown = 10.0
 
 [node name="Background" type="TextureRect" parent="." unique_id=1424438975]
 texture_filter = 1

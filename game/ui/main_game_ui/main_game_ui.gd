@@ -53,7 +53,7 @@ func set_cards_list(cards: Array[int]):
 		slot_container.add_child(slot)
 		slots.push_back(slot)
 		slot.button.toggled.connect(func(toggled):
-			_on_slot_toggled(toggled, card_type, slot.button, slot.card_path)
+			_on_slot_toggled(toggled, card_type, slot.button)
 		)
 		slot.button.button_group = slot_button_group
 		slot.button.disabled = false
@@ -67,7 +67,7 @@ func set_cards_list(cards: Array[int]):
 func cancel_deploying():
 	for slot in slots:
 		slot.button.button_pressed = false
-	predeploy_char.emit(false, 0, null)
+	predeploy_char.emit(false, 0)
 
 
 func refresh_cards_status_tip(cards_data):
@@ -86,12 +86,11 @@ func refresh_cards_status_tip(cards_data):
 func _on_slot_toggled(
 	toggled: bool,
 	card_type: Global.PlantType,
-	slot_button: Button,
-	card_resource: Resource
+	slot_button: Button
 ) -> void:
 	if game.deploy.is_predeployable(card_type):
 		is_deploying = toggled
-		predeploy_char.emit(toggled, card_type, card_resource)
+		predeploy_char.emit(toggled, card_type)
 	else:
 		slot_button.set_pressed_no_signal(false)
 
