@@ -55,7 +55,7 @@ class MinHeap:
 		return data.is_empty()
 
 
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not game.in_dit_map_cooldown:
 		dave_grid_position = Vector2i(floor(game.dave.global_position/96))
 		if last_dave_grid_position != dave_grid_position:

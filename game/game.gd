@@ -58,5 +58,22 @@ func _physics_process(_delta: float) -> void:
 		#print("\n\n")
 
 
+func _pause_game():
+	$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_DISABLED
+	$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_DISABLED
+	$EntitiesLayer.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	$Managers/Tide.process_mode = Node.PROCESS_MODE_DISABLED
+	$Managers/Way.process_mode = Node.PROCESS_MODE_DISABLED
+	$Managers/Deploy.process_mode = Node.PROCESS_MODE_DISABLED
+	$Managers/Sun.process_mode = Node.PROCESS_MODE_DISABLED
+	$Managers/Time.process_mode = Node.PROCESS_MODE_DISABLED
+	$Managers/Timer.process_mode = Node.PROCESS_MODE_DISABLED
+
+
 func _on_timer_timeout() -> void:
 	in_dit_map_cooldown = false
+
+
+func _on_main_game_ui_pop_stop_menu() -> void:
+	_pause_game()

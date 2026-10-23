@@ -141,7 +141,7 @@ offset_bottom = 160.0
 grow_horizontal = 0
 size_flags_horizontal = 10
 
-[node name="TextureButton" type="TextureButton" parent="OpreationArea/RightTop" unique_id=151751023]
+[node name="StopMenuButton" type="TextureButton" parent="OpreationArea/RightTop" unique_id=151751023]
 texture_filter = 1
 layout_mode = 2
 size_flags_vertical = 3
@@ -240,4 +240,5 @@ visibility_mode = 1
 
 [connection signal="resized" from="." to="." method="_on_resized"]
 [connection signal="gui_input" from="DeployButton" to="." method="_on_deploy_button_gui_input"]
+[connection signal="pressed" from="OpreationArea/RightTop/StopMenuButton" to="." method="_on_stop_menu_button_pressed"]
 [connection signal="pressed" from="FullScreanArea/PlantButton" to="." method="_on_plant_button_pressed"]

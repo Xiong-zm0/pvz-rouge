@@ -131,6 +131,7 @@ one_shot = true
 [connection signal="child_entered_tree" from="WorldLayer/SunContainer/SkySun" to="WorldLayer/SunContainer/SkySun" method="_on_child_entered_tree"]
 [connection signal="child_entered_tree" from="WorldLayer/SunContainer/PlantSun" to="WorldLayer/SunContainer/PlantSun" method="_on_child_entered_tree"]
 [connection signal="deploy" from="UILayer/MainGameUI" to="Managers/Deploy" method="_on_main_game_ui_deploy"]
+[connection signal="pop_stop_menu" from="UILayer/MainGameUI" to="." method="_on_main_game_ui_pop_stop_menu"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/Deploy" method="_on_main_game_ui_predeploy_char"]
 [connection signal="child_entered_tree" from="UILayer/SunContainer" to="UILayer/SunContainer" method="_on_child_entered_tree"]

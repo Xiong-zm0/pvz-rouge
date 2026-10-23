@@ -3,6 +3,7 @@ extends Control
 
 signal predeploy_char(is_start: bool, card_type: Global.PlantType, card_resource: Resource)
 signal deploy(destination: Vector2)
+signal pop_stop_menu()
 
 
 @export var slot_scene: PackedScene
@@ -125,3 +126,7 @@ func _on_sun_sun_amount_changed(sun_amount: float) -> void:
 
 func get_sun_tip_global_rect() -> Rect2:
 	return $OpreationArea/LeftTop/MainBoard/SunTip.get_global_rect()
+
+
+func _on_stop_menu_button_pressed() -> void:
+	pop_stop_menu.emit()
