@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://p757bs54khh8" path="res://game/mananger_script/way.gd" id="8_l8g03"]
 [ext_resource type="Script" uid="uid://1m34k6ejimb6" path="res://game/mananger_script/boundary.gd" id="9_3vho3"]
 [ext_resource type="Script" uid="uid://ctprr7y206mro" path="res://game/mananger_script/deploy.gd" id="9_j8tme"]
+[ext_resource type="PackedScene" uid="uid://d23rdrc7am40l" path="res://game/ui/stop_menu/stop_menu.tscn" id="10_4cobl"]
 [ext_resource type="Script" uid="uid://c033ocakogur1" path="res://game/mananger_script/map.gd" id="11_3vho3"]
 [ext_resource type="Script" uid="uid://63qvg6vw07xc" path="res://game/mananger_script/sun.gd" id="12_qf6n1"]
 [ext_resource type="Script" uid="uid://cg5exclq0uhg" path="res://game/mananger_script/time.gd" id="13_vsp63"]
@@ -94,6 +95,9 @@ position_smoothing_enabled = true
 [node name="SunContainer" type="Node2D" parent="UILayer" unique_id=1344460210]
 script = ExtResource("7_hb504")
 
+[node name="StopMenu" parent="UILayer" unique_id=1341708778 instance=ExtResource("10_4cobl")]
+visible = false
+
 [node name="Managers" type="Node" parent="." unique_id=1945725602]
 
 [node name="Tide" type="Node" parent="Managers" unique_id=975318304]
@@ -135,6 +139,7 @@ one_shot = true
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="WorldLayer/TileMap/MouseTip" method="_on_main_game_ui_predeploy_char"]
 [connection signal="predeploy_char" from="UILayer/MainGameUI" to="Managers/Deploy" method="_on_main_game_ui_predeploy_char"]
 [connection signal="child_entered_tree" from="UILayer/SunContainer" to="UILayer/SunContainer" method="_on_child_entered_tree"]
+[connection signal="continue_game" from="UILayer/StopMenu" to="." method="_on_stop_menu_continue_game"]
 [connection signal="timeout" from="Managers/Tide/Timer" to="Managers/Tide" method="_on_spawn_timer_timeout"]
 [connection signal="sun_amount_changed" from="Managers/Sun" to="UILayer/MainGameUI" method="_on_sun_sun_amount_changed"]
 [connection signal="timeout" from="Managers/Sun/Timer" to="Managers/Sun" method="_on_timer_timeout"]

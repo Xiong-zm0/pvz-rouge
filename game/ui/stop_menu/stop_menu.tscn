@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://d23rdrc7am40l"]
+
+[ext_resource type="Script" uid="uid://c65nhsfhwfoiw" path="res://game/ui/stop_menu/stop_menu.gd" id="1_8ibn7"]
+[ext_resource type="Texture2D" uid="uid://da4rfhff2jwdv" path="res://assets/stop_board.png" id="2_72mqi"]
+[ext_resource type="Texture2D" uid="uid://b1c03d22djyq6" path="res://assets/ui/stone_button_base.png" id="3_ccnoq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1igj1"]
+font_size = 34
+
+[node name="StopMenu" type="Control" unique_id=1341708778]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8ibn7")
+
+[node name="MoveBase" type="Button" parent="." unique_id=643198660]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Board" type="TextureRect" parent="." unique_id=137521862]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -336.0
+offset_top = -336.0
+offset_right = 336.0
+offset_bottom = 336.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_72mqi")
+
+[node name="ContinueGameButton" type="TextureButton" parent="Board" unique_id=2043535813]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.0
+offset_top = 155.0
+offset_right = 247.0
+offset_bottom = 255.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_ccnoq")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Board/ContinueGameButton" unique_id=2024071516]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "继续游戏"
+label_settings = SubResource("LabelSettings_1igj1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackHomeButton" type="TextureButton" parent="Board" unique_id=1394724053]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -251.0
+offset_top = 251.0
+offset_right = -11.0
+offset_bottom = 351.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_ccnoq")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Board/BackHomeButton" unique_id=388370307]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "返回主菜单"
+label_settings = SubResource("LabelSettings_1igj1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartLevelButton" type="TextureButton" parent="Board" unique_id=1884652115]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = 254.0
+offset_right = 245.0
+offset_bottom = 354.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("3_ccnoq")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Board/RestartLevelButton" unique_id=259689149]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "重开本关"
+label_settings = SubResource("LabelSettings_1igj1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Board/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]

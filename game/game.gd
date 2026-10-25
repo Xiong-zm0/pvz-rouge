@@ -15,6 +15,7 @@ extends Node2D
 @onready var time = $Managers/Time
 
 @onready var main_game_ui = $UILayer/MainGameUI
+@onready var stop_menu = $UILayer/StopMenu
 
 var in_dit_map_cooldown = false
 var is_creating_char = false
@@ -71,9 +72,28 @@ func _pause_game():
 	$Managers/Timer.process_mode = Node.PROCESS_MODE_DISABLED
 
 
+func _continue_game():
+	$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_INHERIT
+	$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_INHERIT
+	$EntitiesLayer.process_mode = Node.PROCESS_MODE_INHERIT
+	
+	$Managers/Tide.process_mode = Node.PROCESS_MODE_INHERIT
+	$Managers/Way.process_mode = Node.PROCESS_MODE_INHERIT
+	$Managers/Deploy.process_mode = Node.PROCESS_MODE_INHERIT
+	$Managers/Sun.process_mode = Node.PROCESS_MODE_INHERIT
+	$Managers/Time.process_mode = Node.PROCESS_MODE_INHERIT
+	$Managers/Timer.process_mode = Node.PROCESS_MODE_INHERIT
+
+
 func _on_timer_timeout() -> void:
 	in_dit_map_cooldown = false
 
 
 func _on_main_game_ui_pop_stop_menu() -> void:
 	_pause_game()
+	stop_menu.visible = true
+
+
+func _on_stop_menu_continue_game() -> void:
+	_continue_game()
+	stop_menu.visible = false
