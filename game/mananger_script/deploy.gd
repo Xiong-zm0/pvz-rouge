@@ -63,7 +63,6 @@ func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	var point_position = %MouseTip.point_position - game.map.map_used_rect.position
 	if not entity.check_position_validity(point_position, entity_used_rect, game):
 		return false
-	print(game.sun.sun_amount)
 	if not game.sun.try_spend_sun(entity.sun_value):
 		return false
 	entity.set_in_entity_used_rect(point_position, entity_used_rect)
@@ -79,10 +78,14 @@ func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 			break
 	
 	game.main_game_ui.refresh_cards_status_tip(invoked_cards)
+	game._continue_game()
 	return true
 
 
 func _on_main_game_ui_predeploy_char(is_start: bool, card_type: Global.PlantType) -> void:
 	self.is_deploying = is_start
 	if is_start:
+		game._pause_game()
 		deploying_card_type = card_type
+	else:
+		game._continue_game()

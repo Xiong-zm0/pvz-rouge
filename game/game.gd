@@ -19,6 +19,7 @@ extends Node2D
 
 var in_dit_map_cooldown = false
 var is_creating_char = false
+var pause_stack = 0
 
 
 func _ready() -> void:
@@ -60,6 +61,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _pause_game():
+	pause_stack += 1
+	
 	$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_DISABLED
 	$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_DISABLED
 	$EntitiesLayer.process_mode = Node.PROCESS_MODE_DISABLED
@@ -73,16 +76,21 @@ func _pause_game():
 
 
 func _continue_game():
-	$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_INHERIT
-	$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_INHERIT
-	$EntitiesLayer.process_mode = Node.PROCESS_MODE_INHERIT
-	
-	$Managers/Tide.process_mode = Node.PROCESS_MODE_INHERIT
-	$Managers/Way.process_mode = Node.PROCESS_MODE_INHERIT
-	$Managers/Deploy.process_mode = Node.PROCESS_MODE_INHERIT
-	$Managers/Sun.process_mode = Node.PROCESS_MODE_INHERIT
-	$Managers/Time.process_mode = Node.PROCESS_MODE_INHERIT
-	$Managers/Timer.process_mode = Node.PROCESS_MODE_INHERIT
+	if pause_stack <= 1:
+		pause_stack = 0
+		
+		$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_INHERIT
+		$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_INHERIT
+		$EntitiesLayer.process_mode = Node.PROCESS_MODE_INHERIT
+		
+		$Managers/Tide.process_mode = Node.PROCESS_MODE_INHERIT
+		$Managers/Way.process_mode = Node.PROCESS_MODE_INHERIT
+		$Managers/Deploy.process_mode = Node.PROCESS_MODE_INHERIT
+		$Managers/Sun.process_mode = Node.PROCESS_MODE_INHERIT
+		$Managers/Time.process_mode = Node.PROCESS_MODE_INHERIT
+		$Managers/Timer.process_mode = Node.PROCESS_MODE_INHERIT
+	else:
+		pause_stack -= 1
 
 
 func _on_timer_timeout() -> void:
