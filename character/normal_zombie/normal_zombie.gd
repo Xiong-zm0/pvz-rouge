@@ -17,7 +17,8 @@ var target_damage_obj: Node2D
 var depth_can_burst_out = false
 var flash_tween
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	var delta = 1 / 60.0
 	var body_in_water = $BodyArea.has_overlapping_bodies()
 	var on_ladder = false
 	var foot_in_water

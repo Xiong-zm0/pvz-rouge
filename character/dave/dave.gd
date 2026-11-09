@@ -5,7 +5,7 @@ extends CharacterBody2D
 
 const SPEED_MAX = 400.0
 const JUMP_RUSH = 650
-const ACCELERATION = 1500.0
+const ACCELERATION = 2400.0
 const FRICTION = 750.0
 const JUMP_COUNT_MAX = 2
 const JUMP_VELOCITY = -750.0
@@ -16,7 +16,8 @@ var fast_rotate_rate = 1
 var target_rotation
 var depth_can_burst_out = false
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	var delta = 1 / 60.0
 	var on_ladder = false
 	var foot_in_water = false
 	
