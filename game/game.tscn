@@ -39,6 +39,7 @@ position = Vector2(0, 75)
 
 [node name="MouseTip" parent="WorldLayer/TileMap" unique_id=142417328 instance=ExtResource("7_y36n6")]
 unique_name_in_owner = true
+process_mode = 3
 position = Vector2(0, -12.5)
 scale = Vector2(0.6666667, 0.6666667)
 
@@ -85,6 +86,7 @@ z_index = 1
 z_index = 2
 
 [node name="Camera2D" type="Camera2D" parent="EntitiesLayer/Dave" unique_id=726192746]
+process_mode = 3
 process_callback = 0
 position_smoothing_enabled = true
 

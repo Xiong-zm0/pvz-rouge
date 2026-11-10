@@ -63,8 +63,8 @@ func _physics_process(_delta: float) -> void:
 func _pause_game():
 	pause_stack += 1
 	
-	$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_DISABLED
-	$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_DISABLED
+	$WorldLayer.process_mode = Node.PROCESS_MODE_DISABLED
+	
 	$EntitiesLayer.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	$Managers/Tide.process_mode = Node.PROCESS_MODE_DISABLED
@@ -93,15 +93,27 @@ func _continue_game():
 		pause_stack -= 1
 
 
+func _pause_game_deeply():
+	%MouseTip.process_mode = Node.PROCESS_MODE_DISABLED
+	$EntitiesLayer/Dave/Camera2D.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func _continue_game_deeply():
+	%MouseTip.process_mode = Node.PROCESS_MODE_ALWAYS
+	$EntitiesLayer/Dave/Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
 func _on_timer_timeout() -> void:
 	in_dit_map_cooldown = false
 
 
 func _on_main_game_ui_pop_stop_menu() -> void:
 	_pause_game()
+	_pause_game_deeply()
 	stop_menu.visible = true
 
 
 func _on_stop_menu_continue_game() -> void:
 	_continue_game()
+	_continue_game_deeply()
 	stop_menu.visible = false
