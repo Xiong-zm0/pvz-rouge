@@ -79,8 +79,8 @@ func _continue_game():
 	if pause_stack <= 1:
 		pause_stack = 0
 		
-		$WorldLayer/Sky.process_mode = Node.PROCESS_MODE_INHERIT
-		$WorldLayer/SunContainer.process_mode = Node.PROCESS_MODE_INHERIT
+		$WorldLayer.process_mode = Node.PROCESS_MODE_INHERIT
+		
 		$EntitiesLayer.process_mode = Node.PROCESS_MODE_INHERIT
 		
 		$Managers/Tide.process_mode = Node.PROCESS_MODE_INHERIT
