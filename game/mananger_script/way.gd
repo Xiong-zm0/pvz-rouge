@@ -55,9 +55,9 @@ class MinHeap:
 		return data.is_empty()
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	dave_grid_position = Vector2i(floor(game.dave.global_position/96))
 	if not game.in_dit_map_cooldown:
-		dave_grid_position = Vector2i(floor(game.dave.global_position/96))
 		if last_dave_grid_position != dave_grid_position:
 			last_dave_grid_position = dave_grid_position
 			game.tilemap_block.get_cell_tile_data(dave_grid_position) # is the tile cell under char foot
