@@ -30,6 +30,6 @@ func _on_main_game_ui_predeploy_char(is_start: bool, _card_type: Global.PlantTyp
 	else:
 		visible = false
 		tween = create_tween()
-		tween.tween_property(self, "offset", Vector2.ZERO, 0.4) \
+		tween.tween_property(self, "offset", Vector2.ZERO, 0.2) \
 			.set_trans(Tween.TRANS_SINE) \
 			.set_ease(Tween.EASE_IN_OUT)

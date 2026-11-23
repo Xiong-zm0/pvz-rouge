@@ -2,6 +2,7 @@ extends Node2D
 
 
 @onready var dave = $EntitiesLayer/Dave
+@onready var camera_2d = $EntitiesLayer/Dave/Camera2D
 @onready var tilemap_block: TileMapLayer = $WorldLayer/TileMap/Block
 @onready var tilemap_water: TileMapLayer = $WorldLayer/TileMap/Water
 @onready var tilemap_ladder: TileMapLayer = $WorldLayer/TileMap/Ladder
@@ -95,11 +96,13 @@ func _continue_game():
 
 func _pause_game_deeply():
 	%MouseTip.process_mode = Node.PROCESS_MODE_DISABLED
+	%DeployRangeTip.process_mode = Node.PROCESS_MODE_DISABLED
 	$EntitiesLayer/Dave/Camera2D.process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _continue_game_deeply():
 	%MouseTip.process_mode = Node.PROCESS_MODE_ALWAYS
+	%DeployRangeTip.process_mode = Node.PROCESS_MODE_ALWAYS
 	$EntitiesLayer/Dave/Camera2D.process_mode = Node.PROCESS_MODE_ALWAYS
 
 
