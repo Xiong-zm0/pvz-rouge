@@ -31,7 +31,6 @@ func _process(delta: float) -> void:
 func _on_main_game_ui_predeploy_char(is_start: bool, _card_type: Global.PlantType) -> void:
 	is_deploying = is_start
 	if is_deploying:
-		visible = true
 		tween = create_tween()
 		base_offset = Vector2(48, 24) \
 			+ game.way.dave_grid_position * 96.0 \
@@ -57,7 +56,6 @@ func _on_main_game_ui_predeploy_char(is_start: bool, _card_type: Global.PlantTyp
 			.set_trans(Tween.TRANS_SINE) \
 			.set_ease(Tween.EASE_IN_OUT)
 	else:
-		visible = false
 		tween = create_tween()
 		tween.tween_property(self, "offset", Vector2.ZERO, 0.2) \
 			.set_trans(Tween.TRANS_SINE) \

@@ -7,7 +7,7 @@ var is_deploying = false
 var point_position: Vector2i = Vector2i(0, 0)
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if is_deploying:
 		point_position = (
 			tile_map.get_local_mouse_position() / 16
