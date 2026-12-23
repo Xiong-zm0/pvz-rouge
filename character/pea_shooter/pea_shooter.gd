@@ -9,6 +9,7 @@ var bullet_scene = preload("res://bullet/green_pea/green_pea.tscn")
 var bullets_container
 var out_cool_time = true
 var flash_tween
+var support
 
 
 func _ready() -> void:
@@ -39,6 +40,8 @@ func take_damage(value: float, type: Global.DamageType) -> void:
 	start_white_flash()
 	
 	if health <= 0:
+		if support:
+			support.link_inner_plant(null)
 		queue_free()
 
 
@@ -86,7 +89,15 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 
 func set_in_entity_used_rect(point_position: Vector2i, plant_rect_map):
 	plant_rect_map[point_position.y][point_position.x]["base"] = self
-	print(point_position.y, ",", point_position.x, ")", plant_rect_map[point_position.y][point_position.x])
+	var bottom_block = plant_rect_map.get(point_position.y+1).get(point_position.x)
+	if bottom_block["base"] and bottom_block["base"].get_script().get_global_name() == "FlowerPot":
+		support = bottom_block["base"]
+	elif false:
+		pass # waiting for lily_pad
+	if support:
+		print("setted support \n")
+		support.link_inner_plant(self)
+	print("set_in_entity_used_rect() (", point_position.y, ",", point_position.x, ") ", plant_rect_map[point_position.y][point_position.x])
 
 
 func _on_timer_timeout() -> void:

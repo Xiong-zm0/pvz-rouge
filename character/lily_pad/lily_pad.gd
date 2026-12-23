@@ -57,4 +57,4 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 
 func set_in_entity_used_rect(point_position: Vector2i, plant_rect_map):
 	plant_rect_map[point_position.y][point_position.x]["base"] = self
-	print(point_position.y, ",", point_position.x, ")", plant_rect_map[point_position.y][point_position.x])
+	print("set_in_entity_used_rect() (", point_position.y, ",", point_position.x, ") ", plant_rect_map[point_position.y][point_position.x])

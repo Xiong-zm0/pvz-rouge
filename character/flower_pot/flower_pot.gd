@@ -6,14 +6,19 @@ extends StaticBody2D
 @export var sun_value: float = 25
 
 var flash_tween
+var inner_plant
 
 
 func take_damage(value: float, type: Global.DamageType) -> void:
-	health -= 1
-	start_white_flash()
-	
-	if health <= 0:
-		queue_free()
+	if inner_plant:
+		print("transmit damage")
+		inner_plant.take_damage(value, type)
+	else:
+		health -= 1
+		start_white_flash()
+		
+		if health <= 0:
+			queue_free()
 
 
 func start_white_flash():
@@ -58,4 +63,8 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 
 func set_in_entity_used_rect(point_position: Vector2i, plant_rect_map):
 	plant_rect_map[point_position.y][point_position.x]["base"] = self
-	print(point_position.y, ",", point_position.x, ")", plant_rect_map[point_position.y][point_position.x])
+	print("set_in_entity_used_rect() (", point_position.y, ",", point_position.x, ") ", plant_rect_map[point_position.y][point_position.x])
+
+
+func link_inner_plant(plant):
+	inner_plant = plant
