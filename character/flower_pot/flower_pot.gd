@@ -50,7 +50,7 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 		return false
 	
 	if tilemap_block_cell_bottom_dirt_type == null:
-		print("without under suport")
+		print("without under support")
 		return false
 	
 	return true

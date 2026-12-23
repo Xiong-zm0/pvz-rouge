@@ -61,6 +61,9 @@ func _on_main_game_ui_deploy(destination: Vector2) -> bool:
 	var char_path: String = Global.plant_data[deploying_card_type]["char_path"]
 	var entity = load(char_path).instantiate()
 	var point_position = %MouseTip.point_position - game.map.map_used_rect.position
+	var distance: Vector2i = game.way.dave_grid_position - %MouseTip.point_position - Vector2i(0, 1)
+	if not distance.length() < 7.9:
+		return false
 	if not entity.check_position_validity(point_position, entity_used_rect, game):
 		return false
 	if not game.sun.try_spend_sun(entity.sun_value):

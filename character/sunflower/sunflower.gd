@@ -76,7 +76,7 @@ func check_position_validity(point_position: Vector2i, plant_rect_map: Array[Arr
 	if (plant_cell["root"] == null or not plant_cell["root"] is LilyPad) and \
 		(plant_cell_bottom["base"] == null or not plant_cell_bottom["base"] is FlowerPot) and \
 		(tilemap_block_cell_bottom_dirt_type == null or tilemap_block_cell_bottom_dirt_type not in ["dirt"]):
-		print("without under suport")
+		print("without under support")
 		return false
 	
 	return true
