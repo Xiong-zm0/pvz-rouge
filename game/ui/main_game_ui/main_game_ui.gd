@@ -93,7 +93,7 @@ func _on_slot_toggled(
 		is_deploying = toggled
 		predeploy_char.emit(toggled, card_type)
 	else:
-		slot_button.set_pressed_no_signal(false)
+		slot_button.button_pressed = false
 
 
 func _on_window_resized() -> void:
